@@ -61,15 +61,16 @@
   const cursor=new Date(first);
   while(true){
    const p=parts(cursor);if(p.year!==viewYear||p.month!==viewMonth)break;
+   const cellDate=new Date(cursor);
    const day=document.createElement('button');day.type='button';day.className='calendar-day';day.textContent=String(p.day).toLocaleString('fa-IR');
-   day.setAttribute('aria-label',fullFmt.format(cursor));
-   const dayTime=new Date(cursor);dayTime.setHours(12,0,0,0);
+   day.setAttribute('aria-label',fullFmt.format(cellDate));
+   const dayTime=new Date(cellDate);dayTime.setHours(12,0,0,0);
    if(dayTime<today){day.disabled=true;day.classList.add('is-past');}
-   const value=iso(cursor);
+   const value=iso(cellDate);
    if(value===selectedISO){day.classList.add('is-selected');day.setAttribute('aria-pressed','true');}
    else day.setAttribute('aria-pressed','false');
    day.addEventListener('click',()=>{
-    selectedISO=value;selectedLabel=fullFmt.format(cursor);dateField.value=value;
+    selectedISO=value;selectedLabel=fullFmt.format(cellDate);dateField.value=value;
     out.textContent='تاریخ انتخاب‌شده: '+selectedLabel;
     render();
    });
