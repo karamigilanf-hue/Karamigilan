@@ -1,0 +1,151 @@
+const ALLOWED_ORIGINS = new Set([
+  "https://karamigilan.ir",
+  "https://www.karamigilan.ir",
+]);
+const FROM = "Frank Karami Gilan <faranak@karamigilan.ir>";
+const TO = "info@karamigilan.ir";
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const hits = new Map();
+
+function json(data, status, origin) {
+  const headers = {
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store",
+    "vary": "Origin",
+  };
+  if (origin && ALLOWED_ORIGINS.has(origin)) {
+    headers["access-control-allow-origin"] = origin;
+    headers["access-control-allow-methods"] = "POST, OPTIONS";
+    headers["access-control-allow-headers"] = "content-type";
+    headers["access-control-max-age"] = "86400";
+  }
+  return new Response(JSON.stringify(data), { status, headers });
+}
+
+function clean(value, max) {
+  return typeof value === "string" ? value.trim().replace(/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F]/g, "").slice(0, max) : "";
+}
+
+function validPhone(value) {
+  const digits = value.replace(/[\\s()+.-]/g, "");
+  return /^\\d{8,15}$/.test(digits);
+}
+
+function rateLimited(ip, now) {
+  const key = ip || "unknown";
+  const recent = (hits.get(key) || []).filter((time) => now - time < WINDOW_MS);
+  if (recent.length >= MAX_PER_WINDOW) {
+    hits.set(key, recent);
+    return true;
+  }
+  recent.push(now);
+  hits.set(key, recent);
+  if (hits.size > 5000) {
+    for (const [k, times] of hits) {
+      if (!times.length || now - times[times.length - 1] >= WINDOW_MS) hits.delete(k);
+    }
+  }
+  return false;
+}
+
+function buildMessage(data) {
+  const lines = [
+    "درخواست جدید از وب‌سایت فرانک کرمی گیلان",
+    "",
+    "نوع درخواست: " + data.kind,
+    "نام: " + data.name,
+    "تلفن: " + data.phone,
+    "دفتر موردنظر: " + data.office,
+  ];
+  if (data.date) lines.push("تاریخ ترجیحی: " + data.date);
+  if (data.time) lines.push("زمان ترجیحی: " + data.time);
+  lines.push("", "شرح درخواست:", data.summary || "—", "", "این پیام صرفاً درخواست هماهنگی است و به‌معنای تأیید یا رزرو قطعی وقت نیست.");
+  return lines.join("\\n");
+}
+
+export default {
+  async fetch(request, env) {
+    const origin = request.headers.get("Origin") || "";
+    const url = new URL(request.url);
+    if (url.pathname !== "/send") return json({ ok: false, message: "Not found" }, 404, origin);
+    if (request.method === "OPTIONS") {
+      if (!ALLOWED_ORIGINS.has(origin)) return json({ ok: false }, 403);
+      return new Response(null, { status: 204, headers: {
+        "access-control-allow-origin": origin,
+        "access-control-allow-methods": "POST, OPTIONS",
+        "access-control-allow-headers": "content-type",
+        "access-control-max-age": "86400",
+        "vary": "Origin",
+      }});
+    }
+    if (request.method !== "POST") return json({ ok: false, message: "Method not allowed" }, 405, origin);
+    if (!ALLOWED_ORIGINS.has(origin)) return json({ ok: false, message: "Origin not allowed" }, 403);
+    if (!env.RESEND_API_KEY) return json({ ok: false, message: "Email service is not configured" }, 503, origin);
+
+    const contentType = request.headers.get("content-type") || "";
+    if (!contentType.toLowerCase().includes("application/json")) return json({ ok: false, message: "Invalid content type" }, 415, origin);
+    const length = Number(request.headers.get("content-length") || 0);
+    if (length > 12000) return json({ ok: false, message: "Request too large" }, 413, origin);
+
+    const ip = request.headers.get("CF-Connecting-IP") || "";
+    const now = Date.now();
+    if (rateLimited(ip, now)) return json({ ok: false, message: "Too many requests. Please try again later." }, 429, origin);
+
+    let input;
+    try {
+      const raw = await request.text();
+      if (raw.length > 12000) return json({ ok: false, message: "Request too large" }, 413, origin);
+      input = JSON.parse(raw);
+    } catch {
+      return json({ ok: false, message: "Invalid request" }, 400, origin);
+    }
+
+    // Honeypot and minimum completion time.
+    if (clean(input.website, 200)) return json({ ok: true }, 200, origin);
+    const started = Number(input.formStartedAt);
+    if (!Number.isFinite(started) || now - started < 2500 || now - started > 2 * 60 * 60 * 1000) {
+      return json({ ok: false, message: "Please refresh the form and try again." }, 400, origin);
+    }
+
+    const kind = input.kind === "appointment" ? "درخواست تعیین وقت مشاوره" : input.kind === "contact" ? "درخواست تماس" : "";
+    const data = {
+      kind,
+      name: clean(input.name, 100),
+      phone: clean(input.phone, 30),
+      office: clean(input.office, 120),
+      summary: clean(input.summary, 3000),
+      date: clean(input.date, 40),
+      time: clean(input.time, 40),
+    };
+    if (!data.kind || data.name.length < 2 || !validPhone(data.phone) || !data.office || data.summary.length < 5) {
+      return json({ ok: false, message: "لطفاً اطلاعات ضروری را بررسی کنید." }, 422, origin);
+    }
+    if (data.kind === "درخواست تعیین وقت مشاوره" && (!data.date || !data.time)) {
+      return json({ ok: false, message: "تاریخ و زمان پیشنهادی را مشخص کنید." }, 422, origin);
+    }
+
+    try {
+      const response = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          "authorization": "Bearer " + env.RESEND_API_KEY,
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({
+          from: FROM,
+          to: [TO],
+          subject: data.kind + " - " + data.name,
+          text: buildMessage(data),
+        }),
+      });
+      if (!response.ok) {
+        // Keep provider details and credentials out of the public response.
+        return json({ ok: false, message: "ارسال پیام انجام نشد. لطفاً کمی بعد دوباره تلاش کنید." }, 502, origin);
+      }
+      return json({ ok: true, message: "درخواست شما ارسال شد. برای هماهنگی با شما تماس گرفته می‌شود." }, 200, origin);
+    } catch {
+      return json({ ok: false, message: "ارتباط با سرویس ایمیل برقرار نشد." }, 502, origin);
+    }
+  },
+};
