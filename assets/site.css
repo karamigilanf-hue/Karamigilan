@@ -14,3 +14,25 @@
 /* Accessibility and navigation refinements */
 .skip-link{position:absolute;top:8px;right:8px;z-index:20;padding:10px 16px;background:var(--gold2);color:var(--navy);transform:translateY(-160%);transition:transform .2s}.skip-link:focus{transform:translateY(0)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--gold2);outline-offset:4px}#main-content{scroll-margin-top:24px}.nav a[aria-current="page"]{color:var(--gold2)}
+
+
+/* Expanded service, FAQ and contact information */
+.page-intro{font-size:15px!important;color:#48566a!important;background:#eeeae2;padding:20px 24px;border-right:3px solid var(--gold);margin-bottom:42px}
+.service-detail{position:relative;padding:8px 72px 28px 0;margin:0 0 30px;border-bottom:1px solid #e4dfd4}
+.service-index{position:absolute;right:0;top:7px;color:#b99b62;font:17px Georgia}
+.service-detail h2,.process-section h2,.faq-section h2{margin-top:0}
+.service-detail ul,.process-section ol,.process-section ul{padding-right:22px}
+.process-section{background:#eeeae2;padding:28px 32px;margin:38px 0}
+.process-section p,.process-section li{font-size:13px}
+.muted-note{color:#7b8796!important;font-size:12px!important}
+.faq-section{margin:48px 0}
+.faq-section details{border-bottom:1px solid #e4dfd4;padding:17px 0}
+.faq-section summary{cursor:pointer;font-size:14px;font-weight:600;color:#26364b;list-style:none;position:relative;padding-left:30px}
+.faq-section summary::-webkit-details-marker{display:none}
+.faq-section summary:after{content:"+";position:absolute;left:4px;top:-3px;color:#a88b55;font:22px Georgia}
+.faq-section details[open] summary:after{content:"−"}
+.faq-section details p{font-size:13px;margin:12px 0 0;color:#687487}
+.contact-action{display:inline-block;font-size:11px;color:#987b48;margin-top:8px;border-bottom:1px solid var(--gold)}
+.contact-item{transition:border-color .2s,transform .2s;border:1px solid transparent}
+a.contact-item:hover{border-color:var(--gold);transform:translateY(-2px)}
+@media(max-width:800px){.service-detail{padding-right:48px}.process-section{padding:22px 20px}.page-intro{padding:16px}}
