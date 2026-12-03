@@ -102,3 +102,27 @@ html,body{max-width:100%;overflow-x:clip}
   .jx-photo-frame{width:min(82%,340px)!important;height:auto!important;aspect-ratio:auto!important}
   .jx-photo-frame img{width:100%!important;height:auto!important;aspect-ratio:auto!important}
 }
+
+
+/* Keep the transparent portrait uncropped inside the hero. */
+.jx-hero .jx-portrait{
+  width:auto!important;
+  height:auto!important;
+  min-height:0!important;
+  border-radius:0!important;
+  overflow:visible!important;
+  display:flex!important;
+  align-items:flex-end!important;
+  justify-content:center!important;
+  background:transparent!important;
+}
+.jx-hero .jx-photo-frame{
+  display:block!important;
+  border:0!important;
+  border-radius:0!important;
+  overflow:visible!important;
+}
+.jx-hero .jx-photo-frame img{
+  object-fit:contain!important;
+  object-position:center bottom!important;
+}
