@@ -126,3 +126,34 @@ html,body{max-width:100%;overflow-x:clip}
   object-fit:contain!important;
   object-position:center bottom!important;
 }
+
+
+/* Guaranteed visible hero portrait fallback, independent of the nested image wrapper. */
+.jx-hero{position:relative!important;isolation:isolate!important}
+.jx-hero::after{
+  content:""!important;
+  position:absolute!important;
+  z-index:1!important;
+  right:0!important;
+  bottom:0!important;
+  width:34%!important;
+  height:100%!important;
+  display:block!important;
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:none!important;
+  background-image:url('/assets/franak-karami-portrait.png')!important;
+  background-repeat:no-repeat!important;
+  background-position:center bottom!important;
+  background-size:contain!important;
+}
+.jx-hero-copy{position:relative!important;z-index:2!important}
+.jx-hero .jx-portrait{position:relative!important;z-index:1!important;display:flex!important;visibility:visible!important;opacity:1!important;min-width:0!important;min-height:520px!important}
+.jx-hero .jx-photo-frame{display:block!important;width:min(100%,430px)!important;height:auto!important;aspect-ratio:auto!important}
+.jx-hero .jx-photo-frame img{display:block!important;width:100%!important;height:auto!important;opacity:1!important;visibility:visible!important;object-fit:contain!important;mask:none!important;-webkit-mask:none!important}
+@media(max-width:760px){
+  .jx-hero::after{width:100%!important;height:360px!important;top:0!important;bottom:auto!important;background-position:center top!important}
+  .jx-hero .jx-portrait{min-height:360px!important;padding-top:12px!important}
+  .jx-hero .jx-photo-frame{width:min(82%,340px)!important}
+  .jx-hero-copy{z-index:2!important}
+}
