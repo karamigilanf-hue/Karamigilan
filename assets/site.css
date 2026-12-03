@@ -150,3 +150,64 @@ h1{font-size:clamp(36px,4.6vw,60px);line-height:1.48;font-weight:600;letter-spac
     line-height: 2.3;
   }
 }
+
+
+/* Robust mobile FAQ containment for narrow Safari and embedded webviews */
+@media (max-width: 560px) {
+  html, body { max-width: 100%; overflow-x: hidden; }
+  main#main-content { min-width: 0; max-width: 100%; }
+  .faq-section,
+  main#main-content > .faq-section {
+    display: block;
+    width: calc(100% - 34px) !important;
+    max-width: calc(100% - 34px) !important;
+    min-width: 0 !important;
+    margin-inline: auto !important;
+    padding-inline: 0;
+    overflow: hidden !important;
+    transform: none;
+  }
+  .faq-section *,
+  .faq-section *::before,
+  .faq-section *::after {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .faq-section details { width: 100%; }
+  .faq-section summary {
+    display: block;
+    width: 100%;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal;
+    padding-right: 0;
+    padding-left: 34px;
+  }
+  .faq-section details p {
+    width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Persian appointment calendar */
+.booking-form .jalali-calendar { width:100%; padding:16px; background:#fff; border:1px solid #dfe4e9; border-radius:12px; }
+.calendar-toolbar { display:grid; grid-template-columns:42px 1fr 42px; align-items:center; gap:10px; margin-bottom:14px; text-align:center; }
+.calendar-toolbar strong { color:#172b40; font-size:14px; }
+.calendar-toolbar button { width:40px; height:40px; border:1px solid #e3e7eb; border-radius:9px; background:#f7f8fa; color:#987544; font-size:25px; cursor:pointer; }
+.calendar-weekdays,.calendar-days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; text-align:center; }
+.calendar-weekdays { margin-bottom:7px; color:#7b8796; font-size:10px; }
+.calendar-days { direction:rtl; }
+.calendar-day,.calendar-empty { min-width:0; aspect-ratio:1; }
+.calendar-day { border:1px solid #e8ebef; border-radius:8px; background:#fff; color:#26364b; font:500 13px Vazirmatn,Tahoma,sans-serif; cursor:pointer; }
+.calendar-day:not(:disabled):hover { border-color:#c6a36a; background:#fbf7ef; }
+.calendar-day.is-selected { background:#172b40; border-color:#172b40; color:#fff; box-shadow:0 4px 12px #172b4030; }
+.calendar-day:disabled { color:#c4cbd3; background:#f5f6f7; cursor:not-allowed; }
+.jalali-date { min-height:26px; line-height:2; }
+@media(max-width:560px) {
+ .booking-form .jalali-calendar { padding:10px 8px; }
+ .calendar-weekdays,.calendar-days { gap:3px; }
+ .calendar-weekdays { font-size:9px; }
+ .calendar-day { font-size:12px; border-radius:6px; }
+}
