@@ -1,6 +1,7 @@
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
-&lt;url&gt;
-&lt;loc&gt;https://karamigilan.ir/&lt;/loc&gt;
-&lt;/url&gt;
-&lt;/urlset&gt;
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://karamigilan.ir/</loc></url>
+  <url><loc>https://karamigilan.ir/about/</loc></url>
+  <url><loc>https://karamigilan.ir/services/</loc></url>
+  <url><loc>https://karamigilan.ir/contact/</loc></url>
+</urlset>
