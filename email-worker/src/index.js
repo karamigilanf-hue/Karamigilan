@@ -105,7 +105,6 @@ export default {
     }
 
     if (!input || typeof input !== "object" || Array.isArray(input)) return json({ ok: false, message: "Invalid request" }, 400, origin);
-    if (!input || typeof input !== "object" || Array.isArray(input)) return json({ ok: false, message: "Invalid request" }, 400, origin);
     if (clean(input.website, 200)) return json({ ok: true }, 200, origin);
     const started = Number(input.formStartedAt);
     if (!Number.isFinite(started) || now - started < 2500 || now - started > 2 * 60 * 60 * 1000) {
