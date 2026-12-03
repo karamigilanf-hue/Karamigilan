@@ -1,0 +1,37 @@
+/* Shared interior-page visual system: aligned with the homepage palette */
+:root{--ink:#183b60;--navy:#244765;--navy-2:#315f89;--gold:#5689b7;--gold-soft:#dceaf5;--paper:#f3f6f8;--surface:#fff;--muted:#61778d;--line:#dce6ef;--shadow:0 18px 45px rgba(36,71,101,.10)}
+body{background:#f3f6f8!important;color:#183b60}
+.site-header{height:76px;background:#4d7fae!important;color:#fff;border:0;box-shadow:0 5px 18px rgba(23,59,91,.10);padding-inline:max(24px,calc((100% - 1190px)/2))}
+.brand{color:#fff!important}.brand b{color:#fff!important;font-size:14px}.brand small{color:#e0ebf4!important;font-size:10px}.brand-mark{width:40px;height:40px;border:1px solid #d5e4ef;border-radius:50%;background:transparent;color:#fff}
+.nav{color:#eef5fb!important;gap:clamp(10px,1.6vw,22px)}.nav a{color:#eef5fb!important}.nav a:hover,.nav a.active,.nav a[aria-current=page]{color:#fff!important;text-decoration:underline;text-decoration-color:#dceaf5;text-underline-offset:7px}.nav .nav-cta{background:#fff!important;color:#244765!important;border-radius:22px;padding:10px 18px}.nav .nav-cta:hover{background:#eaf2f8!important;color:#244765!important}
+.menu-toggle i{background:#fff!important}
+.page-hero{background:linear-gradient(125deg,#eaf2f8,#c7dced 45%,#5688b5)!important;color:#183b60!important;padding:58px 0 52px}.page-hero:after{border-color:#fff8;box-shadow:0 0 0 38px #ffffff22,0 0 0 76px #ffffff12}.page-hero .section-kicker{color:#477ca9!important}.page-hero h1{color:#153e68!important;font-size:clamp(29px,3.4vw,42px)!important}.page-hero p{color:#435d76!important;font-size:13px;max-width:700px}
+.content-page{padding-block:48px 78px}.content-page h2{color:#244c70!important;font-size:20px}.content-page p,.content-page li{color:#61778d}.page-intro{background:#e8f0f6!important;border-color:#5689b7!important;color:#365d7e!important;border-radius:12px;padding:19px 22px}
+.info-panel,.process-section{background:#e8f0f6!important;border-color:#d5e4ef!important;border-right-color:#5689b7!important;border-radius:12px}
+.contact-item,.office-card,.consultation-form-section,.article-card,.news-card,.source-item{border-color:#dce6ef!important;border-radius:14px;box-shadow:0 8px 24px rgba(36,71,101,.045)}
+.contact-item:hover,.office-card:hover{border-color:#8eb2d0!important}
+.contact-item b,.office-card h3,.news-card h3,.source-item b{color:#244c70!important}
+.contact-action,.office-label,.article-meta,.service-index,.news-card>span,.source-item i{color:#5689b7!important}
+.service-detail{border-bottom-color:#dce6ef}
+.faq-section details{border-bottom-color:#dce6ef}.faq-section summary{color:#244c70}.faq-section summary:after{color:#5689b7}
+.under-link{color:#477ca9!important;border-color:#8eb2d0}
+.button-gold{background:#477ca9!important;color:#fff!important;box-shadow:0 8px 20px rgba(71,124,169,.2)}.button-gold:hover{background:#315f89!important}
+.consultation-form-section,.consultation-form,.booking-box{background:#fff!important;border:1px solid #dce6ef!important;border-radius:16px;box-shadow:0 18px 45px rgba(41,77,108,.07)}
+.consultation-form input,.consultation-form select,.consultation-form textarea,.booking-form input,.booking-form select,.booking-form textarea{border-color:#d6e0e9!important;background:#fafdff!important;color:#203e5b!important;border-radius:9px}
+.consultation-form label,.booking-form label{color:#294d6c!important}
+.consultation-form input:focus,.consultation-form select:focus,.consultation-form textarea:focus,.booking-form input:focus,.booking-form select:focus,.booking-form textarea:focus{outline:2px solid #6d9fc7;outline-offset:1px;border-color:#6d9fc7!important}
+.booking-box{background:#eaf2f8!important;padding:26px!important}.booking-box h2{color:#244c70!important}
+.jalali-calendar{background:#fff!important;border-color:#d6e4ef!important;border-radius:14px;padding:15px}
+.calendar-toolbar button{background:#eaf2f8!important;border-color:#cbddea!important;color:#315f89!important;border-radius:9px}
+.calendar-toolbar strong{color:#244c70!important}
+.calendar-weekdays span{color:#5689b7!important;font-weight:650}
+.calendar-day{background:#f3f8fc!important;color:#244765!important;border-color:transparent!important;border-radius:9px}
+.calendar-day:hover:not(:disabled){background:#dceaf5!important;border-color:#8eb2d0!important}
+.calendar-day.is-selected{background:#477ca9!important;color:#fff!important}
+.calendar-day.is-past{opacity:.3}
+.booking-note{background:#fff!important;border-right-color:#5689b7!important;color:#61778d!important;border-radius:10px}
+.jalali-date{color:#477ca9!important}
+.footer{background:#254a69!important;color:#dce9f3!important}.footer .brand b{color:#fff!important}.footer .brand small{color:#e0ebf4!important}.footer .brand-mark{background:transparent!important;border-color:#d5e4ef!important}.footer p,.footer>a{color:#dce9f3!important}
+@media(max-width:900px){.site-header{height:68px;padding-inline:17px}.nav{background:#477ca9!important;top:68px!important;padding:18px 22px 22px!important}.nav a{color:#fff!important}.nav .nav-cta{background:#fff!important;color:#244765!important}.booking-box{padding:20px 15px!important}}
+@media(max-width:600px){.page-hero{padding:40px 0!important}.content-page{padding-block:32px 58px}.page-hero h1{font-size:29px!important}.page-hero p{font-size:12px}.booking-box{padding:17px 12px!important}.jalali-calendar{padding:10px 7px}.calendar-weekdays,.calendar-days{gap:4px}.calendar-day,.calendar-empty{min-height:35px}}
+@media(prefers-reduced-motion:reduce){.site-header,.nav a,.contact-item,.office-card,.news-card{transition:none!important}}
