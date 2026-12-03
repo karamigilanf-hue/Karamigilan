@@ -69,3 +69,6 @@ html,body{max-width:100%;overflow-x:clip}
   -webkit-mask-image:none!important;
   object-fit:contain!important;
 }
+
+/* Use the approved transparent portrait asset on the homepage. */
+.jx-photo-frame img{content:url('/assets/franak-karami-portrait.png')!important;object-fit:contain!important;object-position:center bottom!important;mix-blend-mode:normal!important;mask-image:none!important;-webkit-mask-image:none!important}
