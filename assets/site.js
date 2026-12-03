@@ -16,7 +16,7 @@ const requestForm=document.getElementById('consultation-request');
 if(requestForm){
  const status=document.getElementById('consultation-status');
  const submit=requestForm.querySelector('[type="submit"]');
- const startedAt=Date.now();
+ let startedAt=Date.now();
  requestForm.addEventListener('submit',async event=>{
   event.preventDefault();
   if(!requestForm.reportValidity())return;
@@ -30,6 +30,7 @@ if(requestForm){
    if(!response.ok||!result.ok)throw new Error(result.message||'ارسال درخواست انجام نشد. لطفاً کمی بعد دوباره تلاش کنید.');
    if(status)status.textContent=result.message||'درخواست شما با موفقیت ارسال شد.';
    requestForm.reset();
+   startedAt=Date.now();
   }catch(error){
    if(status)status.textContent=error.message||'ارتباط با سرویس ارسال برقرار نشد. لطفاً از طریق تلفن دفتر تماس بگیرید.';
   }finally{

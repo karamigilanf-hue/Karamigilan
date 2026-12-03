@@ -21,7 +21,7 @@
 (()=>{
  const form=document.getElementById('appointment-request');
  if(!form)return;
- window.__appointmentFormStartedAt=Date.now();
+ let appointmentFormStartedAt=Date.now();
  const dateField=document.getElementById('booking-date');
  const out=document.getElementById('jalali-date');
  const title=document.getElementById('calendar-title');
@@ -89,7 +89,7 @@
   const data=new FormData(form);
   const status=document.getElementById('appointment-status');
   const submit=form.querySelector('[type="submit"]');
-  const payload={kind:'appointment',name:data.get('name'),phone:data.get('phone'),office:data.get('office')+' · '+data.get('kind'),date:selectedLabel+' ('+selectedISO+')',time:data.get('time'),summary:data.get('summary')||'موضوع در زمان تماس اعلام می‌شود',website:data.get('website')||'',formStartedAt:window.__appointmentFormStartedAt};
+  const payload={kind:'appointment',name:data.get('name'),phone:data.get('phone'),office:data.get('office')+' · '+data.get('kind'),date:selectedLabel+' ('+selectedISO+')',time:data.get('time'),summary:data.get('summary')||'موضوع در زمان تماس اعلام می‌شود',website:data.get('website')||'',formStartedAt:appointmentFormStartedAt};
   submit.disabled=true;
   status.textContent='در حال ارسال درخواست…';
   status.setAttribute('aria-busy','true');
@@ -98,7 +98,7 @@
    const result=await response.json().catch(()=>({}));
    if(!response.ok||!result.ok)throw new Error(result.message||'ارسال درخواست انجام نشد. لطفاً کمی بعد دوباره تلاش کنید.');
    status.textContent=result.message||'درخواست شما با موفقیت ارسال شد.';
-   form.reset();selectedISO='';selectedLabel='';dateField.value='';out.textContent='درخواست ارسال شد. برای درخواست جدید تاریخ دیگری انتخاب کنید.';render();
+   form.reset();appointmentFormStartedAt=Date.now();selectedISO='';selectedLabel='';dateField.value='';out.textContent='درخواست ارسال شد. برای درخواست جدید تاریخ دیگری انتخاب کنید.';render();
   }catch(error){
    status.textContent=error.message||'ارتباط با سرویس ارسال برقرار نشد. لطفاً از طریق تلفن دفتر تماس بگیرید.';
   }finally{submit.disabled=false;status.removeAttribute('aria-busy');}
