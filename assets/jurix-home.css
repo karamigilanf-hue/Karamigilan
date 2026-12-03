@@ -70,5 +70,35 @@ html,body{max-width:100%;overflow-x:clip}
   object-fit:contain!important;
 }
 
-/* Use the approved transparent portrait asset on the homepage. */
-.jx-photo-frame img{content:url('/assets/franak-karami-portrait.png')!important;object-fit:contain!important;object-position:center bottom!important;mix-blend-mode:normal!important;mask-image:none!important;-webkit-mask-image:none!important}
+
+
+/* Hero portrait: use the HTML src as the single source of truth and preserve
+   the transparent PNG's natural proportions. */
+.jx-photo-frame{
+  width:min(100%,430px)!important;
+  height:auto!important;
+  aspect-ratio:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+  background:transparent!important;
+}
+.jx-photo-frame img{
+  content:normal!important;
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  opacity:1!important;
+  visibility:visible!important;
+  mix-blend-mode:normal!important;
+  mask:none!important;
+  mask-image:none!important;
+  -webkit-mask-image:none!important;
+}
+@media(max-width:760px){
+  .jx-photo-frame{width:min(82%,340px)!important;height:auto!important;aspect-ratio:auto!important}
+  .jx-photo-frame img{width:100%!important;height:auto!important;aspect-ratio:auto!important}
+}
