@@ -30,7 +30,8 @@ function clean(value, max) {
 }
 
 function validPhone(value) {
-  const digits = value.replace(/[\s()+.-]/g, "");
+  const normalized = value.replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+  const digits = normalized.replace(/[\s()+.-]/g, "");
   return /^\d{8,15}$/.test(digits);
 }
 
@@ -103,6 +104,7 @@ export default {
       return json({ ok: false, message: "Invalid request" }, 400, origin);
     }
 
+    if (!input || typeof input !== "object" || Array.isArray(input)) return json({ ok: false, message: "Invalid request" }, 400, origin);
     if (!input || typeof input !== "object" || Array.isArray(input)) return json({ ok: false, message: "Invalid request" }, 400, origin);
     if (clean(input.website, 200)) return json({ ok: true }, 200, origin);
     const started = Number(input.formStartedAt);
