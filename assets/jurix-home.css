@@ -39,3 +39,15 @@
 .jx-photo-credits{margin:16px 0 0;text-align:left;font-size:10px;color:#778a9c;direction:rtl}
 .jx-photo-credits a{color:#477ca9;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.jx-service-photo{height:185px}.jx-service-grid a{padding-bottom:20px}.jx-photo-credits{text-align:right;line-height:2.2}}
+
+
+/* Photo visibility and a restrained cool-blue photographic grade. */
+.jx-portrait{display:flex!important;visibility:visible!important;opacity:1!important;min-height:0;align-items:flex-end}
+.jx-photo-frame{display:block!important;visibility:visible!important;opacity:1!important;width:min(100%,430px);aspect-ratio:500/667;height:auto;min-height:0;overflow:hidden}
+.jx-photo-frame img{display:block!important;visibility:visible!important;opacity:1!important;width:100%;height:auto;min-height:0;aspect-ratio:500/667;object-fit:cover;object-position:center 22%;border-radius:0}
+.jx-about-image,.jx-service-grid a{background:#dce7f0}
+.jx-about-image img,.jx-service-photo{filter:saturate(.78) contrast(1.04) brightness(.97)}
+.jx-about-image{position:relative}
+.jx-about-image:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(49,91,132,.13),rgba(112,153,187,.08));mix-blend-mode:multiply}
+.jx-service-photo{object-position:center 48%}
+@media(max-width:760px){.jx-photo-frame{width:min(82%,350px)}.jx-photo-frame img{object-position:center 20%}}
