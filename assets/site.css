@@ -23,7 +23,7 @@ h1{font-size:clamp(36px,4.6vw,60px);line-height:1.48;font-weight:600;letter-spac
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
 
 /* Massively-inspired cinematic legal direction */
-.cinematic-hero{min-height:760px;grid-template-columns:1.05fr .95fr;padding-top:100px;padding-bottom:115px;background:#10131b url("https://images.unsplash.com/photo-1643762048524-d437dcc83b5b?auto=format&fit=crop&w=2200&q=85") center 46%/cover no-repeat}
+.cinematic-hero{min-height:760px;grid-template-columns:1.05fr .95fr;padding-top:100px;padding-bottom:115px;background:#10131b url("https://images.pexels.com/photos/14212986/pexels-photo-14212986.jpeg?auto=compress&cs=tinysrgb&w=2200") center 46%/cover no-repeat}
 .cinematic-hero:before{inset:0;width:auto;height:auto;border:0;border-radius:0;left:0;top:0;box-shadow:none;background:linear-gradient(90deg,rgba(8,12,19,.96) 0%,rgba(8,12,19,.82) 48%,rgba(8,12,19,.28) 100%)}
 .cinematic-hero:after{background:linear-gradient(0deg,rgba(7,10,16,.8),transparent 26%,rgba(7,10,16,.18) 100%)}
 .hero-overline{font:10px Georgia,serif;letter-spacing:3px;color:#d8c29a;margin:30px 0 0}
@@ -43,7 +43,7 @@ h1{font-size:clamp(36px,4.6vw,60px);line-height:1.48;font-weight:600;letter-spac
 .scroll-cue span:after{content:"";position:absolute;top:5px;left:6px;width:2px;height:6px;background:#d8c29a;animation:scrollPulse 1.5s infinite}
 @keyframes scrollPulse{0%{opacity:0;transform:translateY(0)}50%{opacity:1}100%{opacity:0;transform:translateY(9px)}}
 .justice-feature{min-height:510px;display:grid;grid-template-columns:1.05fr .95fr;background:#111a26;color:#fff;overflow:hidden}
-.justice-photo{min-height:510px;background:linear-gradient(90deg,transparent 60%,#111a26 100%),url("https://images.unsplash.com/photo-1643762048524-d437dcc83b5b?auto=format&fit=crop&w=1600&q=85") center/cover no-repeat;filter:saturate(.72)}
+.justice-photo{min-height:510px;background:linear-gradient(90deg,transparent 60%,#111a26 100%),url("https://images.pexels.com/photos/6077447/pexels-photo-6077447.jpeg?auto=compress&cs=tinysrgb&w=1600") center/cover no-repeat;filter:saturate(.72)}
 .justice-copy{align-self:center;padding:70px clamp(32px,7vw,110px) 70px 40px}
 .justice-copy h2{font-size:clamp(32px,4vw,48px);line-height:1.7;font-weight:600;margin:18px 0;color:#fff}
 .justice-copy p{font-size:13px;line-height:2.5;color:#c0c8d2;max-width:470px}
@@ -60,7 +60,7 @@ h1{font-size:clamp(36px,4.6vw,60px);line-height:1.48;font-weight:600;letter-spac
  .legal-visual .visual-frame{height:310px;max-width:520px}
  .cinematic-hero .hero-content{grid-row:2}
  .justice-feature{grid-template-columns:1fr}
- .justice-photo{min-height:300px;background-image:linear-gradient(0deg,#111a26 0%,transparent 40%),url("https://images.unsplash.com/photo-1643762048524-d437dcc83b5b?auto=format&fit=crop&w=1200&q=80")}
+ .justice-photo{min-height:300px;background-image:linear-gradient(0deg,#111a26 0%,transparent 40%),url("https://images.pexels.com/photos/6077447/pexels-photo-6077447.jpeg?auto=compress&cs=tinysrgb&w=1200")}
  .justice-copy{padding:45px 28px 60px}
  .scroll-cue{display:none}
 }
