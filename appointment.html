@@ -79,7 +79,7 @@
  prev.addEventListener('click',()=>{const v=addMonth(viewYear,viewMonth,-1);viewYear=v.year;viewMonth=v.month;render();});
  next.addEventListener('click',()=>{const v=addMonth(viewYear,viewMonth,1);viewYear=v.year;viewMonth=v.month;render();});
  render();
- form.addEventListener('submit',e=>{
+ form.addEventListener('submit',async e=>{
   e.preventDefault();
   if(!form.reportValidity())return;
   if(!selectedISO){out.textContent='لطفاً ابتدا تاریخ شمسی موردنظر را از تقویم انتخاب کنید.';document.getElementById('jalali-calendar').scrollIntoView({behavior:'smooth',block:'center'});return;}
