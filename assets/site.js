@@ -20,7 +20,7 @@ if(requestForm){
   const data=new FormData(requestForm);
   const subject=encodeURIComponent('درخواست هماهنگی مشاوره حقوقی');
   const body=encodeURIComponent('نام: '+data.get('name')+'\nشماره تماس: '+data.get('phone')+'\nدفتر موردنظر: '+data.get('office')+'\nشرح کوتاه موضوع:\n'+data.get('summary')+'\n\nاین پیام از طریق فرم وب‌سایت آماده شده است.');
-  window.location.href='mailto:Faranakkaramigilan@gmail.com?subject='+subject+'&body='+body;
+  window.location.href='mailto:info@karamigilan.ir?subject='+subject+'&body='+body;
  });
 }
 const year=document.getElementById('year');
