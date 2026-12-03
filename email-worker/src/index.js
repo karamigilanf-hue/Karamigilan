@@ -143,10 +143,26 @@ export default {
         }),
       });
       if (!response.ok) {
-        return json({ ok: false, message: "ارسال پیام انجام نشد. لطفاً کمی بعد دوباره تلاش کنید." }, 502, origin);
+        const providerBody = (await response.text()).slice(0, 1500);
+        // Keep provider diagnostics in Worker logs; never expose API/provider details to visitors.
+        console.error("Resend email rejected request", JSON.stringify({
+          status: response.status,
+          requestId: response.headers.get("x-resend-id") || response.headers.get("x-request-id") || null,
+          body: providerBody,
+        }));
+        return json({ ok: false, message: "سرویس ایمیل درخواست را نپذیرفت. لطفاً کمی بعد دوباره تلاش کنید." }, 502, origin);
       }
+      const providerResult = await response.json().catch(() => ({}));
+      console.log("Resend email accepted", JSON.stringify({
+        emailId: providerResult.id || null,
+        kind: data.kind,
+      }));
       return json({ ok: true, message: "درخواست شما ارسال شد. برای هماهنگی با شما تماس گرفته می‌شود." }, 200, origin);
-    } catch {
+    } catch (error) {
+      console.error("Resend email request failed", JSON.stringify({
+        name: error && error.name ? String(error.name) : "Error",
+        message: error && error.message ? String(error.message).slice(0, 300) : "Unknown fetch error",
+      }));
       return json({ ok: false, message: "ارتباط با سرویس ایمیل برقرار نشد." }, 502, origin);
     }
   },
