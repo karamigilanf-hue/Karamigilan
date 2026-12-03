@@ -4,7 +4,8 @@
 <body><a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a><header class="site-header" id="top"><a class="brand" href="/"><span class="brand-mark">FK</span><span><b>فرانک کرمی گیلان</b><small>وکیل پایه‌یک دادگستری</small></span></a><button class="menu-toggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="site-navigation"><i></i><i></i><i></i></button><nav class="nav" id="site-navigation" aria-label="ناوبری اصلی"><a href="/">صفحه اصلی</a><a href="/about.html">درباره من</a><a href="/services.html">خدمات حقوقی</a><a href="/articles/">مقالات</a><a class="active" href="/appointment.html" aria-current="page">رزرو وقت</a><a href="/news.html">اخبار حقوقی</a><a href="/contact.html">تماس</a></nav></header>
 <section class="page-hero"><div class="wrap"><span class="section-kicker">APPOINTMENT</span><h1>درخواست وقت مشاوره</h1><p>تاریخ و بازه زمانی مناسب خود را انتخاب کنید تا درخواست هماهنگی برای دفتر ارسال شود.</p></div></section>
 <main class="wrap content-page booking-wrap" id="main-content"><p class="page-intro">این تقویم برای ثبت <strong>درخواست وقت</strong> است، نه نمایش ظرفیت قطعی دفتر. پس از بررسی درخواست، زمان نهایی از طریق تماس یا ایمیل تأیید می‌شود. انتخاب یک تاریخ به معنی رزرو قطعی نیست.</p>
-<section class="booking-box"><h2 style="margin-top:0">تقویم و مشخصات درخواست</h2><form id="appointment-request" class="booking-form">\n<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px">
+<section class="booking-box"><h2 style="margin-top:0">تقویم و مشخصات درخواست</h2><form id="appointment-request" class="booking-form">
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px">
 <label for="booking-name">نام و نام خانوادگی</label><input id="booking-name" name="name" autocomplete="name" required maxlength="100">
 <label for="booking-phone">شماره تماس</label><input id="booking-phone" name="phone" type="tel" autocomplete="tel" required maxlength="30" pattern="[0-9۰-۹+()\-\s]{8,30}">
 <label for="booking-office">دفتر یا شیوه مشاوره</label><select id="booking-office" name="office"><option>دفتر تهران</option><option>دفتر اسلام‌شهر</option><option>تلفنی یا آنلاین</option></select>
@@ -20,7 +21,8 @@
 (()=>{
  const form=document.getElementById('appointment-request');
  if(!form)return;
- window.__appointmentFormStartedAt=Date.now();\n const dateField=document.getElementById('booking-date');
+ window.__appointmentFormStartedAt=Date.now();
+ const dateField=document.getElementById('booking-date');
  const out=document.getElementById('jalali-date');
  const title=document.getElementById('calendar-title');
  const daysBox=document.getElementById('calendar-days');
