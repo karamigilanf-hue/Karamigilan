@@ -30,3 +30,31 @@ h1{font-size:clamp(32px,4vw,54px);line-height:1.55;font-weight:650;letter-spacin
 .required-star{color:#c43d3d;font-weight:800;margin-inline:2px}.field-hint{display:block;color:#778393;font-size:10px;line-height:1.8;margin-top:-5px;margin-bottom:3px}.consultation-form label:has(.required-star),.booking-form label:has(.required-star){display:block}
 
 @media(max-width:900px){.consultation-form input,.consultation-form select,.consultation-form textarea,.booking-form input,.booking-form select,.booking-form textarea{font-size:16px!important}}
+
+
+/* Mobile viewport lock: prevent accidental horizontal page panning on touch devices. */
+@media (max-width: 900px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden !important;
+    overscroll-behavior-x: none;
+  }
+  body {
+    position: relative;
+    touch-action: pan-y pinch-zoom;
+  }
+  *, *::before, *::after {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  img, video, iframe, canvas, svg {
+    max-width: 100%;
+  }
+  main, header, footer, section, nav, aside {
+    max-width: 100%;
+  }
+  p, a, h1, h2, h3, li, small, strong, b {
+    overflow-wrap: anywhere;
+  }
+}
