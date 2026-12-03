@@ -50,19 +50,17 @@
  }
  let current=parts(today),viewYear=current.year,viewMonth=current.month;
  let selectedISO='',selectedLabel='';
- const week=['ش','ی','د','س','چ','پ','ج'];
- function render(){
+  function render(){
   const first=monthStart(viewYear,viewMonth);
   title.textContent=monthFmt.format(first);
   daysBox.replaceChildren();
-  week.forEach((_,i)=>{});
   const offset=(first.getDay()+1)%7;
   for(let i=0;i<offset;i++){const blank=document.createElement('span');blank.className='calendar-empty';blank.setAttribute('aria-hidden','true');daysBox.append(blank);}
   const cursor=new Date(first);
   while(true){
    const p=parts(cursor);if(p.year!==viewYear||p.month!==viewMonth)break;
    const cellDate=new Date(cursor);
-   const day=document.createElement('button');day.type='button';day.className='calendar-day';day.textContent=String(p.day).toLocaleString('fa-IR');
+   const day=document.createElement('button');day.type='button';day.className='calendar-day';day.textContent=new Intl.NumberFormat('fa-IR').format(p.day);
    day.setAttribute('aria-label',fullFmt.format(cellDate));
    const dayTime=new Date(cellDate);dayTime.setHours(12,0,0,0);
    if(dayTime<today){day.disabled=true;day.classList.add('is-past');}
