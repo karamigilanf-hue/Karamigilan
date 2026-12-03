@@ -48,7 +48,8 @@
   return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
  }
  function addMonth(y,m,step){
-  const d=new Date(y,m-1+step,1,12);return {year:d.getFullYear(),month:d.getMonth()+1};
+  const index=y*12+(m-1)+step;
+  return {year:Math.floor(index/12),month:((index%12)+12)%12+1};
  }
  let current=parts(today),viewYear=current.year,viewMonth=current.month;
  let selectedISO='',selectedLabel='';
