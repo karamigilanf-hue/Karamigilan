@@ -35,3 +35,22 @@ body{background:#f3f6f8!important;color:#183b60}
 @media(max-width:900px){.site-header{height:68px;padding-inline:17px}.nav{background:#477ca9!important;top:68px!important;padding:18px 22px 22px!important}.nav a{color:#fff!important}.nav .nav-cta{background:#fff!important;color:#244765!important}.booking-box{padding:20px 15px!important}}
 @media(max-width:600px){.page-hero{padding:40px 0!important}.content-page{padding-block:32px 58px}.page-hero h1{font-size:29px!important}.page-hero p{font-size:12px}.booking-box{padding:17px 12px!important}.jalali-calendar{padding:10px 7px}.calendar-weekdays,.calendar-days{gap:4px}.calendar-day,.calendar-empty{min-height:35px}}
 @media(prefers-reduced-motion:reduce){.site-header,.nav a,.contact-item,.office-card,.news-card{transition:none!important}}
+
+
+/* Interior hero banners: legal photography with the homepage blue identity */
+.page-hero{position:relative;isolation:isolate;min-height:260px;display:flex;align-items:center;overflow:hidden;background-color:#244765!important;background-image:linear-gradient(90deg,rgba(24,59,96,.78),rgba(36,71,101,.70)),var(--interior-hero-image)!important;background-size:cover!important;background-position:center 48%!important;color:#fff!important;padding:54px 0!important}
+.page-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,rgba(25,63,98,.18),rgba(19,49,78,.52));pointer-events:none}
+.page-hero:after{content:"";position:absolute;z-index:-1;width:360px;height:360px;left:-100px;top:-190px;border:1px solid rgba(255,255,255,.25);border-radius:50%;box-shadow:0 0 0 38px rgba(255,255,255,.07),0 0 0 76px rgba(255,255,255,.045);pointer-events:none}
+.page-hero .wrap{position:relative;z-index:1;width:min(1190px,calc(100% - 48px));margin-inline:auto}
+.page-hero .section-kicker{color:#d9eafa!important;letter-spacing:1.2px}
+.page-hero h1{color:#fff!important;font-size:clamp(28px,3.4vw,42px)!important;text-shadow:0 2px 18px rgba(0,0,0,.22);max-width:900px}
+.page-hero p{color:#f0f6fb!important;font-size:13px;max-width:720px;text-shadow:0 1px 10px rgba(0,0,0,.2)}
+.page-hero.hero-about{--interior-hero-image:url("https://images.unsplash.com/photo-1701605919891-1824e8dae598?auto=format&fit=crop&fm=jpg&q=80&w=1800")}
+.page-hero.hero-services{--interior-hero-image:url("https://images.unsplash.com/photo-1774898988393-5c752e4d55e9?auto=format&fit=crop&fm=jpg&q=80&w=1800")}
+.page-hero.hero-appointment{--interior-hero-image:url("https://images.unsplash.com/photo-1660784670019-33a36fd82515?auto=format&fit=crop&fm=jpg&q=80&w=1800")}
+.page-hero.hero-contact{--interior-hero-image:url("https://images.unsplash.com/photo-1701605919891-1824e8dae598?auto=format&fit=crop&fm=jpg&q=80&w=1800")}
+.page-hero.hero-news{--interior-hero-image:url("https://images.unsplash.com/photo-1774898988393-5c752e4d55e9?auto=format&fit=crop&fm=jpg&q=80&w=1800")}
+.page-hero.hero-privacy{--interior-hero-image:url("https://images.unsplash.com/photo-1660784670019-33a36fd82515?auto=format&fit=crop&fm=jpg&q=80&w=1800")}
+.page-hero.hero-articles{--interior-hero-image:url("https://images.unsplash.com/photo-1774898988393-5c752e4d55e9?auto=format&fit=crop&fm=jpg&q=80&w=1800")}
+.page-hero.hero-article{--interior-hero-image:url("https://images.unsplash.com/photo-1660784670019-33a36fd82515?auto=format&fit=crop&fm=jpg&q=80&w=1800")}
+@media(max-width:760px){.page-hero{min-height:210px;padding:38px 0!important;background-position:center!important}.page-hero .wrap{width:calc(100% - 34px)}.page-hero h1{font-size:27px!important;line-height:1.55}.page-hero p{font-size:12px;line-height:2}}
