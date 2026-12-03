@@ -75,3 +75,38 @@ h1{font-size:clamp(36px,4.6vw,60px);line-height:1.48;font-weight:600;letter-spac
  .justice-copy{padding:34px 20px 45px}
 }
 @media(prefers-reduced-motion:reduce){.scroll-cue span:after{animation:none}}
+
+
+/* Mobile hero refinement: intentional hierarchy and balanced image placement */
+@media (max-width: 850px) {
+  .cinematic-hero { display:flex; flex-direction:column; align-items:stretch; gap:26px; padding:42px 24px 68px; }
+  .cinematic-hero .hero-content { order:1; width:100%; max-width:650px; margin-inline:auto; }
+  .cinematic-hero .legal-visual { order:2; width:100%; min-height:0; margin-inline:auto; }
+  .cinematic-hero .legal-visual .visual-frame { width:100%; max-width:650px; height:clamp(190px,54vw,300px); margin-inline:auto; }
+  .cinematic-hero .legal-visual .visual-frame img { object-position:center 43%; }
+  .cinematic-hero .hero-overline { max-width:100%; font-size:9px; line-height:1.8; letter-spacing:1.35px; overflow-wrap:anywhere; margin-top:20px; }
+  .cinematic-hero h1 { font-size:clamp(30px,7.8vw,43px); line-height:1.55; letter-spacing:-.5px; margin:12px 0; }
+  .cinematic-hero .hero-lead { font-size:16px; margin-bottom:7px; }
+  .cinematic-hero .hero-copy { max-width:100%; font-size:12px; line-height:2.2; }
+  .cinematic-hero .hero-actions { margin-top:22px; gap:9px; }
+  .cinematic-hero .hero-actions .button { min-height:44px; padding:10px 14px; gap:10px; }
+  .cinematic-hero .hero-note { margin-top:22px; line-height:1.9; align-items:flex-start; }
+  .cinematic-hero .legal-visual .visual-index { display:none; }
+  .cinematic-hero .legal-visual .visual-stamp { left:18px; right:auto; bottom:18px; max-width:calc(100% - 36px); padding:9px 12px; }
+  .cinematic-hero .hero-bottom { bottom:18px; font-size:8px; letter-spacing:1px; }
+}
+@media (max-width:560px) {
+  .cinematic-hero { padding:30px 17px 62px; gap:21px; }
+  .cinematic-hero .eyebrow { font-size:10px; padding:6px 11px; }
+  .cinematic-hero .hero-overline { font-size:8px; letter-spacing:1px; line-height:1.9; }
+  .cinematic-hero h1 { font-size:clamp(29px,8vw,35px); line-height:1.58; }
+  .cinematic-hero .hero-copy { font-size:11.5px; }
+  .cinematic-hero .hero-actions { display:grid; grid-template-columns:1fr 1fr; align-items:stretch; }
+  .cinematic-hero .hero-actions .button { justify-content:space-between; min-width:0; font-size:11px; }
+  .cinematic-hero .legal-visual .visual-frame { height:205px; border-radius:2px; }
+  .cinematic-hero .legal-visual .visual-frame:after { inset:9px; }
+  .cinematic-hero .legal-visual .visual-stamp { left:14px; bottom:14px; padding:7px 10px; }
+  .cinematic-hero .legal-visual .visual-stamp b { font-size:10px; }
+  .cinematic-hero .legal-visual .visual-stamp small { font-size:8px; }
+  .cinematic-hero .hero-bottom { left:17px; right:17px; font-size:7px; letter-spacing:.7px; }
+}
