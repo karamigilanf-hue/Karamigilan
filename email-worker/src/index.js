@@ -24,12 +24,14 @@ function json(data, status, origin) {
 }
 
 function clean(value, max) {
-  return typeof value === "string" ? value.trim().replace(/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F]/g, "").slice(0, max) : "";
+  return typeof value === "string"
+    ? value.trim().replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").slice(0, max)
+    : "";
 }
 
 function validPhone(value) {
-  const digits = value.replace(/[\\s()+.-]/g, "");
-  return /^\\d{8,15}$/.test(digits);
+  const digits = value.replace(/[\s()+.-]/g, "");
+  return /^\d{8,15}$/.test(digits);
 }
 
 function rateLimited(ip, now) {
@@ -61,7 +63,7 @@ function buildMessage(data) {
   if (data.date) lines.push("تاریخ ترجیحی: " + data.date);
   if (data.time) lines.push("زمان ترجیحی: " + data.time);
   lines.push("", "شرح درخواست:", data.summary || "—", "", "این پیام صرفاً درخواست هماهنگی است و به‌معنای تأیید یا رزرو قطعی وقت نیست.");
-  return lines.join("\\n");
+  return lines.join("\n");
 }
 
 export default {
@@ -101,7 +103,6 @@ export default {
       return json({ ok: false, message: "Invalid request" }, 400, origin);
     }
 
-    // Honeypot and minimum completion time.
     if (clean(input.website, 200)) return json({ ok: true }, 200, origin);
     const started = Number(input.formStartedAt);
     if (!Number.isFinite(started) || now - started < 2500 || now - started > 2 * 60 * 60 * 1000) {
@@ -140,7 +141,6 @@ export default {
         }),
       });
       if (!response.ok) {
-        // Keep provider details and credentials out of the public response.
         return json({ ok: false, message: "ارسال پیام انجام نشد. لطفاً کمی بعد دوباره تلاش کنید." }, 502, origin);
       }
       return json({ ok: true, message: "درخواست شما ارسال شد. برای هماهنگی با شما تماس گرفته می‌شود." }, 200, origin);
