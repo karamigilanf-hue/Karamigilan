@@ -75,3 +75,10 @@ h1{font-size:clamp(36px,4.6vw,60px);line-height:1.48;font-weight:600;letter-spac
  .justice-copy{padding:34px 20px 45px}
 }
 @media(prefers-reduced-motion:reduce){.scroll-cue span:after{animation:none}}
+
+
+/* English brand typography — aligned with Mokhtari Law Academy identity */
+.brand-english{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:30px 0 0;color:#e4d2ad}
+.brand-english-name{font:700 clamp(22px,2.2vw,30px)/1.15 Georgia,"Times New Roman",serif;letter-spacing:1.6px;color:#f0dfbd}
+.brand-english-role{font:700 10px/1.5 Arial,Helvetica,sans-serif;letter-spacing:2.15px;color:#d2c5ad}
+@media(max-width:560px){.brand-english{gap:6px;margin-top:24px}.brand-english-name{font-size:22px;letter-spacing:1px}.brand-english-role{font-size:8px;letter-spacing:1.35px}}
