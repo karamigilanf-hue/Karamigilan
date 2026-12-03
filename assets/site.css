@@ -308,3 +308,34 @@ body:has(.page-hero) .calendar-day.is-selected{background:#172b40;border-color:#
   .page-hero p{font-size:12px;line-height:2.1}
 }
 @media(prefers-reduced-motion:reduce){.page-hero:before{animation:none}}
+
+
+/* Typography refinement: Vazirmatn throughout, with a calmer heading scale */
+html,body,button,input,select,textarea{
+  font-family:"Vazirmatn",Tahoma,sans-serif;
+}
+h1,h2,h3,h4,h5,h6{
+  font-family:"Vazirmatn",Tahoma,sans-serif;
+  letter-spacing:0;
+}
+h1{font-size:clamp(32px,4vw,50px);line-height:1.55}
+.intro-grid h2,.section-heading h2{font-size:clamp(25px,2.6vw,35px);line-height:1.75}
+.contact-band h2{font-size:26px}
+.page-hero h1{font-size:clamp(27px,3.3vw,37px);line-height:1.6}
+.content-page h2{font-size:19px}
+.article-card h2{font-size:18px!important}
+.service-card h3,.office-card h3{font-size:15px}
+.cinematic-hero h1{font-size:clamp(34px,4.4vw,58px);line-height:1.6}
+.justice-copy h2{font-size:clamp(28px,3.4vw,42px)}
+.error-page h1{font-size:clamp(30px,4.2vw,46px)}
+@media(max-width:850px){
+  .cinematic-hero h1{font-size:clamp(30px,6.8vw,39px)}
+}
+@media(max-width:560px){
+  .hero h1{font-size:clamp(29px,7.4vw,33px)}
+  .intro-grid h2,.section-heading h2{font-size:26px}
+  .page-hero h1{font-size:clamp(25px,6.6vw,32px)}
+  .content-page h2{font-size:18px}
+  .cinematic-hero h1{font-size:clamp(28px,7.2vw,33px)}
+  .justice-copy h2{font-size:28px}
+}
