@@ -8,7 +8,7 @@
 <label for="booking-name">نام و نام خانوادگی</label><input id="booking-name" name="name" autocomplete="name" required maxlength="100">
 <label for="booking-phone">شماره تماس</label><input id="booking-phone" name="phone" type="tel" autocomplete="tel" required maxlength="30" pattern="[0-9۰-۹+()\-\s]{8,30}">
 <label for="booking-office">دفتر یا شیوه مشاوره</label><select id="booking-office" name="office"><option>دفتر تهران</option><option>دفتر اسلام‌شهر</option><option>تلفنی یا آنلاین</option></select>
-<label for="booking-date">تاریخ پیشنهادی</label><input id="booking-date" name="date" type="date" required><p class="jalali-date" id="jalali-date" aria-live="polite">تاریخ انتخابی به تقویم شمسی نمایش داده می‌شود.</p>
+<label for="booking-date">تاریخ پیشنهادی</label><input id="booking-date" name="date" type="hidden"><div class="jalali-calendar" id="jalali-calendar" aria-label="تقویم شمسی"><div class="calendar-toolbar"><button type="button" id="calendar-prev" aria-label="ماه قبل">‹</button><strong id="calendar-title"></strong><button type="button" id="calendar-next" aria-label="ماه بعد">›</button></div><div class="calendar-weekdays" aria-hidden="true"><span>شنبه</span><span>یکشنبه</span><span>دوشنبه</span><span>سه‌شنبه</span><span>چهارشنبه</span><span>پنجشنبه</span><span>جمعه</span></div><div class="calendar-days" id="calendar-days" role="group" aria-label="روزهای ماه"></div></div><p class="jalali-date" id="jalali-date" aria-live="polite">برای انتخاب تاریخ، یکی از روزهای تقویم را لمس کنید.</p>
 <label for="booking-time">بازه زمانی ترجیحی</label><select id="booking-time" name="time" required><option value="">انتخاب بازه زمانی</option><option>۹ تا ۱۲</option><option>۱۲ تا ۱۵</option><option>۱۵ تا ۱۸</option></select>
 <label for="booking-kind">نوع ملاقات</label><select id="booking-kind" name="kind"><option>حضوری</option><option>تلفنی</option><option>آنلاین</option></select>
 <label for="booking-summary">موضوع کلی درخواست (بدون درج اطلاعات محرمانه)</label><textarea id="booking-summary" name="summary" rows="3" maxlength="700" placeholder="برای مثال: مشاوره درباره قرارداد یا موضوع ملکی"></textarea>
@@ -17,5 +17,77 @@
 <div class="booking-note"><b>نحوه ثبت:</b> اطلاعات در این صفحه ذخیره نمی‌شود. با ارسال فرم، برنامه ایمیل دستگاه باز می‌شود؛ پس از بازبینی و ارسال پیام، دفتر درخواست را دریافت می‌کند. از درج شماره ملی، رمزها یا جزئیات محرمانه پرونده خودداری کنید. مراجعه حضوری فقط پس از تأیید وقت انجام شود.</div><a class="under-link" href="/contact.html">مشاهده نشانی دفترها و راه‌های تماس ↗</a></main>
 <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="brand-mark">FK</span><span><b>فرانک کرمی گیلان</b><small>وکیل پایه‌یک دادگستری</small></span></a><p>© <span id="year"></span> کلیه حقوق این وب‌سایت محفوظ است.</p><a href="/news.html">اخبار حقوقی</a><a href="/contact.html">تماس</a></div></footer><script src="/assets/site.js" defer></script>
 <script>
-(()=>{const form=document.getElementById('appointment-request');if(!form)return;const date=document.getElementById('booking-date'),out=document.getElementById('jalali-date');const now=new Date();date.min=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');const fmt=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{weekday:'long',year:'numeric',month:'long',day:'numeric'});date.addEventListener('change',()=>{if(!date.value){out.textContent='';return;}const [y,m,d]=date.value.split('-').map(Number);out.textContent='تاریخ شمسی: '+fmt.format(new Date(y,m-1,d,12));});form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);const [y,m,d]=data.get('date').split('-').map(Number);const jalali=fmt.format(new Date(y,m-1,d,12));const subject=encodeURIComponent('درخواست وقت مشاوره حقوقی');const body=encodeURIComponent('نام: '+data.get('name')+'\nشماره تماس: '+data.get('phone')+'\nدفتر/شیوه: '+data.get('office')+'\nتاریخ: '+data.get('date')+' ('+jalali+')\nبازه زمانی ترجیحی: '+data.get('time')+'\nنوع ملاقات: '+data.get('kind')+'\nموضوع کلی: '+(data.get('summary')||'در زمان تماس اعلام می‌شود')+'\n\nاین پیام درخواست هماهنگی است و به معنی رزرو قطعی نیست.');window.location.href='mailto:Faranakkaramigilan@gmail.com?subject='+subject+'&body='+body;});})();
+(()=>{
+ const form=document.getElementById('appointment-request');
+ if(!form)return;
+ const dateField=document.getElementById('booking-date');
+ const out=document.getElementById('jalali-date');
+ const title=document.getElementById('calendar-title');
+ const daysBox=document.getElementById('calendar-days');
+ const prev=document.getElementById('calendar-prev');
+ const next=document.getElementById('calendar-next');
+ const partsFmt=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric'});
+ const fullFmt=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+ const monthFmt=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'long'});
+ const today=new Date();today.setHours(12,0,0,0);
+ function parts(date){
+  const p={};for(const x of partsFmt.formatToParts(date)){if(x.type==='year'||x.type==='month'||x.type==='day')p[x.type]=Number(x.value);}
+  return p;
+ }
+ function monthStart(jy,jm){
+  const seed=new Date(jy+621,jm<=6?2+jm-1:8+jm-7,15,12);
+  for(let offset=-20;offset<=20;offset++){
+   const d=new Date(seed);d.setDate(seed.getDate()+offset);
+   const p=parts(d);if(p.year===jy&&p.month===jm&&p.day===1)return d;
+  }
+  throw new Error('Unable to resolve Persian calendar month');
+ }
+ function iso(date){
+  return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+ }
+ function addMonth(y,m,step){
+  const d=new Date(y,m-1+step,1,12);return {year:d.getFullYear(),month:d.getMonth()+1};
+ }
+ let current=parts(today),viewYear=current.year,viewMonth=current.month;
+ let selectedISO='',selectedLabel='';
+ const week=['ش','ی','د','س','چ','پ','ج'];
+ function render(){
+  const first=monthStart(viewYear,viewMonth);
+  title.textContent=monthFmt.format(first);
+  daysBox.replaceChildren();
+  week.forEach((_,i)=>{});
+  const offset=(first.getDay()+1)%7;
+  for(let i=0;i<offset;i++){const blank=document.createElement('span');blank.className='calendar-empty';blank.setAttribute('aria-hidden','true');daysBox.append(blank);}
+  const cursor=new Date(first);
+  while(true){
+   const p=parts(cursor);if(p.year!==viewYear||p.month!==viewMonth)break;
+   const day=document.createElement('button');day.type='button';day.className='calendar-day';day.textContent=String(p.day).toLocaleString('fa-IR');
+   day.setAttribute('aria-label',fullFmt.format(cursor));
+   const dayTime=new Date(cursor);dayTime.setHours(12,0,0,0);
+   if(dayTime<today){day.disabled=true;day.classList.add('is-past');}
+   const value=iso(cursor);
+   if(value===selectedISO){day.classList.add('is-selected');day.setAttribute('aria-pressed','true');}
+   else day.setAttribute('aria-pressed','false');
+   day.addEventListener('click',()=>{
+    selectedISO=value;selectedLabel=fullFmt.format(cursor);dateField.value=value;
+    out.textContent='تاریخ انتخاب‌شده: '+selectedLabel;
+    render();
+   });
+   daysBox.append(day);
+   cursor.setDate(cursor.getDate()+1);
+  }
+ }
+ prev.addEventListener('click',()=>{const v=addMonth(viewYear,viewMonth,-1);viewYear=v.year;viewMonth=v.month;render();});
+ next.addEventListener('click',()=>{const v=addMonth(viewYear,viewMonth,1);viewYear=v.year;viewMonth=v.month;render();});
+ render();
+ form.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!form.reportValidity())return;
+  if(!selectedISO){out.textContent='لطفاً ابتدا تاریخ شمسی موردنظر را از تقویم انتخاب کنید.';document.getElementById('jalali-calendar').scrollIntoView({behavior:'smooth',block:'center'});return;}
+  const data=new FormData(form);
+  const subject=encodeURIComponent('درخواست وقت مشاوره حقوقی');
+  const body=encodeURIComponent('نام: '+data.get('name')+'\nشماره تماس: '+data.get('phone')+'\nدفتر/شیوه: '+data.get('office')+'\nتاریخ شمسی: '+selectedLabel+'\nمعادل میلادی: '+selectedISO+'\nبازه زمانی ترجیحی: '+data.get('time')+'\nنوع ملاقات: '+data.get('kind')+'\nموضوع کلی: '+(data.get('summary')||'در زمان تماس اعلام می‌شود')+'\n\nاین پیام درخواست هماهنگی است و به معنی رزرو قطعی نیست.');
+  window.location.href='mailto:Faranakkaramigilan@gmail.com?subject='+subject+'&body='+body;
+ });
+})();
 </script></body></html>
