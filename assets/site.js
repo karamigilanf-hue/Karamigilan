@@ -12,6 +12,17 @@ if(toggle&&nav){
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('open')){closeMenu();toggle.focus();}});
  document.addEventListener('click',event=>{if(nav.classList.contains('open')&&!nav.contains(event.target)&&!toggle.contains(event.target))closeMenu();});
 }
+const requestForm=document.getElementById('consultation-request');
+if(requestForm){
+ requestForm.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(!requestForm.reportValidity())return;
+  const data=new FormData(requestForm);
+  const subject=encodeURIComponent('درخواست هماهنگی مشاوره حقوقی');
+  const body=encodeURIComponent('نام: '+data.get('name')+'\nشماره تماس: '+data.get('phone')+'\nدفتر موردنظر: '+data.get('office')+'\nشرح کوتاه موضوع:\n'+data.get('summary')+'\n\nاین پیام از طریق فرم وب‌سایت آماده شده است.');
+  window.location.href='mailto:Faranakkaramigilan@gmail.com?subject='+subject+'&body='+body;
+ });
+}
 const year=document.getElementById('year');
 if(year)year.textContent=new Date().getFullYear();
 const revealItems=document.querySelectorAll('.reveal');
