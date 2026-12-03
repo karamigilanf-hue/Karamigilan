@@ -13,8 +13,8 @@
 <label for="booking-kind">نوع ملاقات</label><select id="booking-kind" name="kind"><option>حضوری</option><option>تلفنی</option><option>آنلاین</option></select>
 <label for="booking-summary">موضوع کلی درخواست (بدون درج اطلاعات محرمانه)</label><textarea id="booking-summary" name="summary" rows="3" maxlength="700" placeholder="برای مثال: مشاوره درباره قرارداد یا موضوع ملکی"></textarea>
 <label class="consent"><input type="checkbox" required> آگاه هستم که این فرم فقط درخواست هماهنگی است و زمان ملاقات پس از تأیید دفتر قطعی می‌شود.</label>
-<button class="button button-gold" type="submit">آماده‌سازی ایمیل درخواست <span>←</span></button></form></section>
-<div class="booking-note"><b>نحوه ثبت:</b> اطلاعات در این صفحه ذخیره نمی‌شود. با ارسال فرم، برنامه ایمیل دستگاه باز می‌شود؛ پس از بازبینی و ارسال پیام، دفتر درخواست را دریافت می‌کند. از درج شماره ملی، رمزها یا جزئیات محرمانه پرونده خودداری کنید. مراجعه حضوری فقط پس از تأیید وقت انجام شود.</div><a class="under-link" href="/contact.html">مشاهده نشانی دفترها و راه‌های تماس ↗</a></main>
+<button class="button button-gold" type="submit">ارسال درخواست از طریق ایمیل <span>←</span></button></form></section>
+<div class="booking-note"><b>نحوه ارسال و تأیید وقت:</b> پس از تکمیل فرم، برنامه ایمیل دستگاه شما با متن درخواست آماده باز می‌شود. با تأیید و ارسال ایمیل به نشانی رسمی دفتر، درخواست برای بررسی ارسال خواهد شد. دفتر پس از بررسی، برای هماهنگی و اعلام زمان نهایی با شما تماس می‌گیرد. ثبت درخواست یا انتخاب تاریخ در تقویم به‌معنای رزرو قطعی نیست. از درج شماره ملی، رمزها و جزئیات محرمانه پرونده خودداری کنید.</div><div class="booking-note"><b>ایمیل دفتر:</b> <a href="mailto:info@karamigilan.ir" dir="ltr">info@karamigilan.ir</a> · <b>ایمیل مستقیم:</b> <a href="mailto:faranak@karamigilan.ir" dir="ltr">faranak@karamigilan.ir</a></div><a class="under-link" href="/contact.html">مشاهده نشانی دفترها و راه‌های تماس ↗</a></main>
 <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="brand-mark">FK</span><span><b>فرانک کرمی گیلان</b><small>وکیل پایه‌یک دادگستری</small></span></a><p>© <span id="year"></span> کلیه حقوق این وب‌سایت محفوظ است.</p><a href="/news.html">اخبار حقوقی</a><a href="/contact.html">تماس</a></div></footer><script src="/assets/site.js" defer></script>
 <script>
 (()=>{
@@ -86,7 +86,7 @@
   const data=new FormData(form);
   const subject=encodeURIComponent('درخواست وقت مشاوره حقوقی');
   const body=encodeURIComponent('نام: '+data.get('name')+'\nشماره تماس: '+data.get('phone')+'\nدفتر/شیوه: '+data.get('office')+'\nتاریخ شمسی: '+selectedLabel+'\nمعادل میلادی: '+selectedISO+'\nبازه زمانی ترجیحی: '+data.get('time')+'\nنوع ملاقات: '+data.get('kind')+'\nموضوع کلی: '+(data.get('summary')||'در زمان تماس اعلام می‌شود')+'\n\nاین پیام درخواست هماهنگی است و به معنی رزرو قطعی نیست.');
-  window.location.href='mailto:Faranakkaramigilan@gmail.com?subject='+subject+'&body='+body;
+  window.location.href='mailto:info@karamigilan.ir?subject='+subject+'&body='+body;
  });
 })();
 </script></body></html>
