@@ -60,3 +60,12 @@ html,body{max-width:100%;overflow-x:clip}
   .jx-reveal{will-change:auto}
 }
 @media(prefers-reduced-motion:reduce){.jx-marquee-track{animation:none!important}}
+
+
+/* Updated portrait asset has its background removed: preserve its natural colors. */
+.jx-photo-frame img{
+  mix-blend-mode:normal!important;
+  mask-image:none!important;
+  -webkit-mask-image:none!important;
+  object-fit:contain!important;
+}
