@@ -2,7 +2,7 @@ const ALLOWED_ORIGINS = new Set([
   "https://karamigilan.ir",
   "https://www.karamigilan.ir",
 ]);
-const FROM = "Frank Karami Gilan <faranak@karamigilan.ir>";
+const FROM = "فرانک کرمی گیلان <info@karamigilan.ir>";
 const TO = "info@karamigilan.ir";
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;

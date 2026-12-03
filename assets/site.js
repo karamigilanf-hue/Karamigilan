@@ -14,13 +14,28 @@ if(toggle&&nav){
 }
 const requestForm=document.getElementById('consultation-request');
 if(requestForm){
- requestForm.addEventListener('submit',event=>{
+ const status=document.getElementById('consultation-status');
+ const submit=requestForm.querySelector('[type="submit"]');
+ const startedAt=Date.now();
+ requestForm.addEventListener('submit',async event=>{
   event.preventDefault();
   if(!requestForm.reportValidity())return;
   const data=new FormData(requestForm);
-  const subject=encodeURIComponent('درخواست هماهنگی مشاوره حقوقی');
-  const body=encodeURIComponent('نام: '+data.get('name')+'\nشماره تماس: '+data.get('phone')+'\nدفتر موردنظر: '+data.get('office')+'\nشرح کوتاه موضوع:\n'+data.get('summary')+'\n\nاین پیام از طریق فرم وب‌سایت آماده شده است.');
-  window.location.href='mailto:info@karamigilan.ir?subject='+subject+'&body='+body;
+  const payload={kind:'contact',name:data.get('name'),phone:data.get('phone'),office:data.get('office'),summary:data.get('summary'),website:data.get('website')||'',formStartedAt:startedAt};
+  submit.disabled=true;
+  if(status){status.textContent='در حال ارسال درخواست…';status.setAttribute('aria-busy','true');}
+  try{
+   const response=await fetch('https://mail.karamigilan.ir/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+   const result=await response.json().catch(()=>({}));
+   if(!response.ok||!result.ok)throw new Error(result.message||'ارسال درخواست انجام نشد. لطفاً کمی بعد دوباره تلاش کنید.');
+   if(status)status.textContent=result.message||'درخواست شما با موفقیت ارسال شد.';
+   requestForm.reset();
+  }catch(error){
+   if(status)status.textContent=error.message||'ارتباط با سرویس ارسال برقرار نشد. لطفاً از طریق تلفن دفتر تماس بگیرید.';
+  }finally{
+   submit.disabled=false;
+   if(status)status.removeAttribute('aria-busy');
+  }
  });
 }
 const year=document.getElementById('year');
