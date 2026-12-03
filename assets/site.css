@@ -211,3 +211,100 @@ h1{font-size:clamp(36px,4.6vw,60px);line-height:1.48;font-weight:600;letter-spac
  .calendar-weekdays { font-size:9px; }
  .calendar-day { font-size:12px; border-radius:6px; }
 }
+
+
+/* Unified inner-page identity: warm ivory surfaces, deep navy and cinematic legal imagery */
+body:has(.page-hero){background:#f3f1eb}
+.page-hero{
+  min-height:270px;
+  display:flex;
+  align-items:center;
+  padding:64px 0 60px;
+  isolation:isolate;
+  background-color:#10131b;
+  background-image:
+    linear-gradient(105deg,rgba(7,11,18,.94) 0%,rgba(10,17,27,.83) 48%,rgba(12,24,37,.57) 100%),
+    url("https://images.pexels.com/photos/5669619/pexels-photo-5669619.jpeg?auto=compress&cs=tinysrgb&w=1800");
+  background-size:cover;
+  background-position:center 48%;
+  border-bottom:1px solid rgba(198,163,106,.34);
+}
+.page-hero:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 78% 18%,rgba(104,166,202,.24),transparent 34%),
+    radial-gradient(ellipse at 12% 88%,rgba(198,163,106,.19),transparent 32%),
+    linear-gradient(115deg,transparent 38%,rgba(255,255,255,.07) 51%,transparent 64%);
+  animation:legalHeaderGlow 11s ease-in-out infinite alternate;
+}
+.page-hero:after{
+  content:"";
+  position:absolute;
+  width:390px;
+  height:390px;
+  left:-125px;
+  top:-230px;
+  z-index:0;
+  pointer-events:none;
+  border:1px solid rgba(225,203,163,.25);
+  border-radius:50%;
+  box-shadow:0 0 35px rgba(198,163,106,.12),0 0 0 42px rgba(255,255,255,.035),0 0 0 86px rgba(255,255,255,.025);
+}
+.page-hero .wrap{z-index:1}
+.page-hero .section-kicker{color:#e1c18a;text-shadow:0 0 18px rgba(225,193,138,.45)}
+.page-hero h1{color:#fff;text-shadow:0 4px 28px rgba(0,0,0,.48)}
+.page-hero p{color:#e0e4e9;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+@keyframes legalHeaderGlow{
+  from{opacity:.65;transform:translateX(-1.5%)}
+  to{opacity:1;transform:translateX(1.5%)}
+}
+body:has(.page-hero) .content-page{color:#263447}
+body:has(.page-hero) .content-page h2{color:#172b40}
+body:has(.page-hero) .content-page p,
+body:has(.page-hero) .content-page li{color:#526174}
+body:has(.page-hero) .info-panel,
+body:has(.page-hero) .process-section,
+body:has(.page-hero) .consultation-form-section,
+body:has(.page-hero) .page-intro{
+  background:linear-gradient(135deg,#fffefa,#eeeae1);
+  border-color:#e2ddd2;
+  box-shadow:0 12px 34px rgba(16,29,45,.055);
+}
+body:has(.page-hero) .info-panel{border-right:3px solid #c6a36a}
+body:has(.page-hero) .article-card,
+body:has(.page-hero) .contact-item,
+body:has(.page-hero) .office-card,
+body:has(.page-hero) .news-card,
+body:has(.page-hero) .source-item{
+  background:#fffefa;
+  border-color:#e5e0d6;
+  box-shadow:0 12px 34px rgba(16,29,45,.06);
+}
+body:has(.page-hero) .article-card h2 a,
+body:has(.page-hero) .office-card h3{color:#172b40}
+body:has(.page-hero) .consultation-form label{color:#172b40}
+body:has(.page-hero) .consultation-form input:not([type=checkbox]),
+body:has(.page-hero) .consultation-form select,
+body:has(.page-hero) .consultation-form textarea{
+  background:#fff;
+  border-color:#d9d4ca;
+  color:#263447;
+}
+body:has(.page-hero) .booking-form .jalali-calendar{background:#fffefa;border-color:#e2ddd2}
+body:has(.page-hero) .calendar-toolbar strong{color:#172b40}
+body:has(.page-hero) .calendar-day{background:#fff;border-color:#e5e0d6;color:#26364b}
+body:has(.page-hero) .calendar-day.is-selected{background:#172b40;border-color:#172b40;color:#fff}
+@media(max-width:850px){
+  .page-hero{min-height:235px;padding:48px 0 44px;background-position:center}
+  .page-hero:after{width:300px;height:300px;left:-150px;top:-190px}
+}
+@media(max-width:560px){
+  .page-hero{min-height:215px;padding:38px 0 34px;background-position:58% center}
+  .page-hero h1{font-size:clamp(27px,7vw,36px);line-height:1.55}
+  .page-hero p{font-size:12px;line-height:2.1}
+}
+@media(prefers-reduced-motion:reduce){.page-hero:before{animation:none}}
