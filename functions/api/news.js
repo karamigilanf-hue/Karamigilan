@@ -12,7 +12,7 @@ const SOURCES = [
 const LEGAL_TITLE_TERMS = [
   "حقوقی", "قضایی", "قوه قضاییه", "دادگستری", "دادگاه", "دادسرا",
   "دادستان", "قاضی", "وکیل", "وکالت", "قانون", "قوانین", "مقررات",
-  "لایحه", "مجلس", "دیوان عالی", "دیوان عدالت", "شورای نگهبان",
+  "لایحه", "دیوان عالی", "دیوان عدالت", "شورای نگهبان",
   "رأی وحدت رویه", "آیین‌نامه", "آیین نامه", "دادرسی", "کیفری",
   "جرم", "جرائم", "مجازات", "محکوم", "متهم", "بازداشت", "زندانی",
   "سازمان بازرسی", "ثبت اسناد", "تعزیرات", "پرونده قضایی", "قانون‌گذاری",
@@ -132,7 +132,7 @@ async function readSource(source) {
 
 export async function onRequestGet({ request }) {
   const cache = caches.default;
-  const cacheKey = new Request(new URL(request.url).origin + "/api/news?v=4");
+  const cacheKey = new Request(new URL(request.url).origin + "/api/news?v=5");
   const cached = await cache.match(cacheKey);
   if (cached) return cached;
 
