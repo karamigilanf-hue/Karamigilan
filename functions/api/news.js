@@ -93,6 +93,26 @@ function normalizeTitle(value) {
   return value.toLocaleLowerCase("fa").replace(/[\u200c\sـ،؛:,.!?؟"'«»()\[\]{}]/g, "");
 }
 
+function storyTokens(item) {
+  const stop = new Set(["در", "به", "از", "و", "را", "که", "این", "یک", "با", "برای", "بر", "تا", "شد", "شده", "کرد", "کرده"]);
+  return new Set((item.title + " " + item.summary)
+    .toLocaleLowerCase("fa")
+    .replace(/[،؛:,.!?؟"'«»()\[\]{}]/g, " ")
+    .split(/\s+/)
+    .filter((token) => token.length > 1 && !stop.has(token)));
+}
+
+function isDuplicateStory(item, accepted) {
+  const current = storyTokens(item);
+  for (const previous of accepted) {
+    const other = storyTokens(previous);
+    let overlap = 0;
+    for (const token of current) if (other.has(token)) overlap++;
+    if (overlap >= 5 && overlap / Math.min(current.size, other.size) >= 0.55) return true;
+  }
+  return false;
+}
+
 async function readSource(source) {
   try {
     const response = await fetch(source.url, {
@@ -112,7 +132,7 @@ async function readSource(source) {
 
 export async function onRequestGet({ request }) {
   const cache = caches.default;
-  const cacheKey = new Request(new URL(request.url).origin + "/api/news?v=3");
+  const cacheKey = new Request(new URL(request.url).origin + "/api/news?v=4");
   const cached = await cache.match(cacheKey);
   if (cached) return cached;
 
@@ -125,12 +145,14 @@ export async function onRequestGet({ request }) {
   });
 
   const seen = new Set();
+  const unique = [];
   const items = all
     .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
     .filter((item) => {
       const key = normalizeTitle(item.title);
-      if (seen.has(key)) return false;
+      if (seen.has(key) || isDuplicateStory(item, unique)) return false;
       seen.add(key);
+      unique.push(item);
       return true;
     })
     .slice(0, 10);
