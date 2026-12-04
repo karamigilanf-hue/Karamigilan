@@ -90,3 +90,17 @@ h1{font-size:clamp(32px,4vw,54px);line-height:1.55;font-weight:650;letter-spacin
   .brand-mark{width:39px;height:39px}
   .brand-mark::before{width:25px!important;height:25px!important}
 }
+
+
+/* Explicit ring colors keep the icon visibly framed on both light and dark headers/footers. */
+.jx-header .jx-mark,
+.jx-footer .jx-mark{
+  border:1px solid #d5e4ef!important;
+  border-radius:50%!important;
+  color:#fff!important;
+}
+.site-header .brand-mark,
+.footer .brand-mark{
+  border:1px solid #c5a36d!important;
+  border-radius:50%!important;
+}
