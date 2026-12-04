@@ -1,16 +1,31 @@
 (()=>{'use strict';
 const toggle=document.querySelector('.menu-toggle');
-const nav=document.querySelector('.nav');
+const nav=toggle
+ ? (document.getElementById(toggle.getAttribute('aria-controls'))||document.querySelector('.jx-nav,.nav'))
+ : null;
 if(toggle&&nav){
- const closeMenu=()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','باز کردن منو');};
- toggle.addEventListener('click',()=>{
-  const open=nav.classList.toggle('open');
+ toggle.type='button';
+ const closeMenu=()=>{
+  nav.classList.remove('open');
+  nav.setAttribute('aria-hidden','true');
+  toggle.setAttribute('aria-expanded','false');
+  toggle.setAttribute('aria-label','باز کردن منو');
+ };
+ toggle.addEventListener('click',event=>{
+  event.preventDefault();
+  const open=!nav.classList.contains('open');
+  nav.classList.toggle('open',open);
+  nav.setAttribute('aria-hidden',String(!open));
   toggle.setAttribute('aria-expanded',String(open));
   toggle.setAttribute('aria-label',open?'بستن منو':'باز کردن منو');
  });
  nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('open')){closeMenu();toggle.focus();}});
- document.addEventListener('click',event=>{if(nav.classList.contains('open')&&!nav.contains(event.target)&&!toggle.contains(event.target))closeMenu();});
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&nav.classList.contains('open')){closeMenu();toggle.focus();}
+ });
+ document.addEventListener('click',event=>{
+  if(nav.classList.contains('open')&&!nav.contains(event.target)&&!toggle.contains(event.target))closeMenu();
+ });
 }
 
 // Add a language switcher to every existing Persian page without changing its layout.
