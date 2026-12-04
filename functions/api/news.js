@@ -17,36 +17,27 @@ const LEGAL_TERMS = [
   "سازمان بازرسی", "ثبت اسناد", "تعزیرات", "پرونده قضایی", "قانون‌گذاری"
 ];
 
-function localName(element) {
-  return String(element.localName || element.nodeName || "").split(":").pop().toLowerCase();
-}
-
-function fieldText(node, names) {
-  const wanted = new Set(names.map((name) => name.toLowerCase()));
-  const elements = Array.from(node.getElementsByTagName("*"));
-  const found = elements.find((element) => wanted.has(localName(element)));
-  if (!found) return "";
-  return found.textContent || found.getAttribute("href") || "";
-}
-
-function cleanText(value) {
+function decodeEntities(value) {
   return String(value || "")
-    .replace(/<!\[CDATA\[|\]\]>/g, " ")
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
-    .replace(/<br\s*\/?>/gi, " ")
-    .replace(/<\/(?:p|div|li|h[1-6])\s*>/gi, ". ")
-    .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;|&#160;/gi, " ")
     .replace(/&amp;/gi, "&")
     .replace(/&quot;/gi, '"')
     .replace(/&#39;|&apos;/gi, "'")
     .replace(/&lt;/gi, "<")
     .replace(/&gt;/gi, ">")
-    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
-    .replace(/&#x([\da-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
-    .replace(/\s+/g, " ")
-    .replace(/\s+([،؛.!؟])/g, "$1")
+    .replace(/&#(\\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+    .replace(/&#x([\\da-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)));
+}
+
+function cleanText(value) {
+  return decodeEntities(String(value || "").replace(/<!\\[CDATA\\[|\\]\\]>/g, " "))
+    .replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, " ")
+    .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi, " ")
+    .replace(/<br\\s*\\/?>/gi, " ")
+    .replace(/<\\/(?:p|div|li|h[1-6])\\s*>/gi, ". ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\\s+/g, " ")
+    .replace(/\\s+([،؛.!؟])/g, "$1")
     .trim();
 }
 
@@ -55,21 +46,31 @@ function excerpt(value, max = 460) {
   if (text.length <= max) return text;
   const shortened = text.slice(0, max);
   const boundary = Math.max(shortened.lastIndexOf("،"), shortened.lastIndexOf(" "));
-  return shortened.slice(0, boundary > max * 0.7 ? boundary : max).replace(/[،؛,:\s]+$/, "") + "…";
+  return shortened.slice(0, boundary > max * 0.7 ? boundary : max).replace(/[،؛,:\\s]+$/, "") + "…";
 }
 
-function parseFeed(xml, source) {
-  const document = new DOMParser().parseFromString(xml, "application/xml");
-  if (document.getElementsByTagName("parsererror").length) return [];
-  let entries = Array.from(document.getElementsByTagName("item"));
-  if (!entries.length) entries = Array.from(document.getElementsByTagName("entry"));
+function readTag(xml, names) {
+  const alternatives = names.join("|");
+  const pattern = new RegExp("<(?:[\\w.-]+:)?(?:" + alternatives + ")\\b[^>]*>([\\s\\S]*?)<\\/(?:[\\w.-]+:)?(?:" + alternatives + ")\\s*>", "i");
+  const match = xml.match(pattern);
+  return match ? match[1] : "";
+}
 
+function readLink(xml) {
+  const match = xml.match(/<(?:[\\w.-]+:)?link\\b([^>]*)>([\\s\\S]*?)<\\/(?:[\\w.-]+:)?link\\s*>/i)
+    || xml.match(/<(?:[\\w.-]+:)?link\\b([^>]*)\\/?\\s*>/i);
+  if (!match) return "";
+  const href = match[1].match(/\\bhref\\s*=\\s*["']([^"']+)["']/i);
+  return href ? decodeEntities(href[1].trim()) : decodeEntities((match[2] || "").trim());
+}
+
+export function parseFeed(xml, source) {
+  const entries = String(xml || "").match(/<(?:[\\w.-]+:)?(?:item|entry)\\b[^>]*>[\\s\\S]*?<\\/(?:[\\w.-]+:)?(?:item|entry)\\s*>/gi) || [];
   return entries.map((entry) => {
-    const title = cleanText(fieldText(entry, ["title"]));
-    const linkNode = Array.from(entry.getElementsByTagName("*")).find((element) => localName(element) === "link");
-    const link = linkNode ? (linkNode.getAttribute("href") || linkNode.textContent || "").trim() : "";
-    const description = fieldText(entry, ["encoded", "description", "summary", "content"]);
-    const published = fieldText(entry, ["pubdate", "published", "updated", "date"]);
+    const title = cleanText(readTag(entry, ["title"]));
+    const link = readLink(entry);
+    const description = readTag(entry, ["encoded", "description", "summary", "content"]);
+    const published = cleanText(readTag(entry, ["pubDate", "published", "updated", "date"]));
     const date = Date.parse(published);
     let url = "";
     try {
