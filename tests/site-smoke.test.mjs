@@ -99,7 +99,7 @@ test('RSS aggregation suppresses near-duplicate headlines from different sources
     summary: ''
   };
   const second = {
-    title: 'دستگیری عوامل حمله به یک خوابگاه دانشجویی دخترانه در کرمانشاه',
+    title: 'عوامل حمله به خوابگاه دخترانه در کرمانشاه دستگیر شدند',
     summary: ''
   };
   assert.equal(isDuplicateStory(second, [first]), true);
