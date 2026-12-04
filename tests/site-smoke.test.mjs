@@ -45,15 +45,14 @@ test('local root-relative assets and pages resolve', async () => {
   assert.deepEqual(missing, []);
 });
 
-test('contact and appointment forms use the email worker', async () => {
+test('contact and appointment pages use the official contact and email service', async () => {
   const [contact, appointment, worker] = await Promise.all([
     readFile(join(root,'contact.html'),'utf8'),
     readFile(join(root,'appointment.html'),'utf8'),
     readFile(join(root,'email-worker/src/index.js'),'utf8')
   ]);
-  assert.match(contact, /id="consultation-request"/);
+  assert.match(contact, /mailto:info@karamigilan\.ir/);
   assert.match(appointment, /id="appointment-request"/);
-  assert.match(contact, /https:\/\/mail\.karamigilan\.ir\/send|consultation-request/);
   assert.match(appointment, /https:\/\/mail\.karamigilan\.ir\/send/);
   assert.match(worker, /env\.RESEND_API_KEY/);
   assert.match(worker, /api\.resend\.com\/emails/);
