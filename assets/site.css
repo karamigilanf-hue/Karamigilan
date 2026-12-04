@@ -58,3 +58,7 @@ h1{font-size:clamp(32px,4vw,54px);line-height:1.55;font-weight:650;letter-spacin
     overflow-wrap: anywhere;
   }
 }
+
+/* Brand mark: scales-of-justice icon replaces the "FK" initials on every page. */
+.jx-mark,.brand-mark{font-size:0!important;letter-spacing:0!important;line-height:0!important;display:grid!important;place-items:center}
+.jx-mark::before,.brand-mark::before{content:"";display:block;width:22px;height:22px;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v17M8 21h8M4 6.5h16M5 6.5L2 14M5 6.5L8 14M19 6.5L16 14M19 6.5L22 14M2 14h6a3 3 0 0 1-6 0zM16 14h6a3 3 0 0 1-6 0z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v17M8 21h8M4 6.5h16M5 6.5L2 14M5 6.5L8 14M19 6.5L16 14M19 6.5L22 14M2 14h6a3 3 0 0 1-6 0zM16 14h6a3 3 0 0 1-6 0z'/%3E%3C/svg%3E") center/contain no-repeat}
