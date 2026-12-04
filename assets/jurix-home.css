@@ -203,3 +203,26 @@ html,body{max-width:100%;overflow-x:clip}
 .jx-header .jx-language-switch,.jx-header .language-switch{display:inline-flex;align-items:center;justify-content:center;border:1px solid #e3c895;border-radius:20px;padding:6px 12px;color:#fff!important;font:600 11px Arial,sans-serif;letter-spacing:.3px;white-space:nowrap;line-height:1.4}
 .jx-header .jx-language-switch:hover,.jx-header .language-switch:hover{background:#fff;color:#244765!important}
 @media(max-width:900px){.jx-header .jx-language-switch,.jx-header .language-switch{margin:5px 0 8px;align-self:flex-start}}
+
+
+/* Show the complete homepage portrait without cropping or fading any part of it. */
+.jx-hero::after{display:none!important;content:none!important}
+.jx-hero .jx-portrait{
+  min-height:0!important;height:auto!important;overflow:visible!important;
+  align-items:flex-end!important;justify-content:center!important;
+}
+.jx-hero .jx-photo-frame{
+  width:min(100%,430px)!important;height:auto!important;min-height:0!important;
+  aspect-ratio:auto!important;overflow:visible!important;
+}
+.jx-hero .jx-photo-frame img{
+  display:block!important;width:100%!important;height:auto!important;
+  max-height:none!important;aspect-ratio:auto!important;
+  object-fit:contain!important;object-position:center bottom!important;
+  -webkit-mask:none!important;mask:none!important;
+}
+@media(max-width:760px){
+  .jx-hero .jx-portrait{min-height:0!important;padding:20px 18px 0!important}
+  .jx-hero .jx-photo-frame{width:min(82%,340px)!important}
+  .jx-hero .jx-photo-frame img{width:100%!important;height:auto!important}
+}
