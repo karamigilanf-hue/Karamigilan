@@ -5,11 +5,12 @@ const nav=toggle
  : null;
 if(toggle&&nav){
  toggle.type='button';
+ const menuText=document.documentElement.lang==='en'?{open:'Open menu',close:'Close menu'}:{open:'باز کردن منو',close:'بستن منو'};
  const closeMenu=()=>{
   nav.classList.remove('open');
   nav.setAttribute('aria-hidden','true');
   toggle.setAttribute('aria-expanded','false');
-  toggle.setAttribute('aria-label','باز کردن منو');
+  toggle.setAttribute('aria-label',menuText.open);
  };
  toggle.addEventListener('click',event=>{
   event.preventDefault();
@@ -17,7 +18,7 @@ if(toggle&&nav){
   nav.classList.toggle('open',open);
   nav.setAttribute('aria-hidden',String(!open));
   toggle.setAttribute('aria-expanded',String(open));
-  toggle.setAttribute('aria-label',open?'بستن منو':'باز کردن منو');
+  toggle.setAttribute('aria-label',open?menuText.close:menuText.open);
  });
  nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
  document.addEventListener('keydown',event=>{
