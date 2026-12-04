@@ -25,19 +25,19 @@ function decodeEntities(value) {
     .replace(/&#39;|&apos;/gi, "'")
     .replace(/&lt;/gi, "<")
     .replace(/&gt;/gi, ">")
-    .replace(/&#(\\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
-    .replace(/&#x([\\da-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)));
+    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+    .replace(/&#x([\da-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)));
 }
 
 function cleanText(value) {
-  return decodeEntities(String(value || "").replace(/<!\\[CDATA\\[|\\]\\]>/g, " "))
-    .replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, " ")
-    .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi, " ")
-    .replace(/<br\\s*\\/?>/gi, " ")
-    .replace(/<\\/(?:p|div|li|h[1-6])\\s*>/gi, ". ")
+  return decodeEntities(String(value || "").replace(/<!\[CDATA\[|\]\]>/g, " "))
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+    .replace(/<br\s*\/?>/gi, " ")
+    .replace(/<\/(?:p|div|li|h[1-6])\s*>/gi, ". ")
     .replace(/<[^>]+>/g, " ")
-    .replace(/\\s+/g, " ")
-    .replace(/\\s+([،؛.!؟])/g, "$1")
+    .replace(/\s+/g, " ")
+    .replace(/\s+([،؛.!؟])/g, "$1")
     .trim();
 }
 
@@ -46,7 +46,7 @@ function excerpt(value, max = 460) {
   if (text.length <= max) return text;
   const shortened = text.slice(0, max);
   const boundary = Math.max(shortened.lastIndexOf("،"), shortened.lastIndexOf(" "));
-  return shortened.slice(0, boundary > max * 0.7 ? boundary : max).replace(/[،؛,:\\s]+$/, "") + "…";
+  return shortened.slice(0, boundary > max * 0.7 ? boundary : max).replace(/[،؛,:\s]+$/, "") + "…";
 }
 
 function readTag(xml, names) {
@@ -57,15 +57,15 @@ function readTag(xml, names) {
 }
 
 function readLink(xml) {
-  const match = xml.match(/<(?:[\\w.-]+:)?link\\b([^>]*)>([\\s\\S]*?)<\\/(?:[\\w.-]+:)?link\\s*>/i)
-    || xml.match(/<(?:[\\w.-]+:)?link\\b([^>]*)\\/?\\s*>/i);
+  const match = xml.match(/<(?:[\w.-]+:)?link\b([^>]*)>([\s\S]*?)<\/(?:[\w.-]+:)?link\s*>/i)
+    || xml.match(/<(?:[\w.-]+:)?link\b([^>]*)\/?\s*>/i);
   if (!match) return "";
-  const href = match[1].match(/\\bhref\\s*=\\s*["']([^"']+)["']/i);
+  const href = match[1].match(/\bhref\s*=\s*["']([^"']+)["']/i);
   return href ? decodeEntities(href[1].trim()) : decodeEntities((match[2] || "").trim());
 }
 
 export function parseFeed(xml, source) {
-  const entries = String(xml || "").match(/<(?:[\\w.-]+:)?(?:item|entry)\\b[^>]*>[\\s\\S]*?<\\/(?:[\\w.-]+:)?(?:item|entry)\\s*>/gi) || [];
+  const entries = String(xml || "").match(/<(?:[\w.-]+:)?(?:item|entry)\b[^>]*>[\s\S]*?<\/(?:[\w.-]+:)?(?:item|entry)\s*>/gi) || [];
   return entries.map((entry) => {
     const title = cleanText(readTag(entry, ["title"]));
     const link = readLink(entry);
