@@ -16,7 +16,7 @@ function json(data, status, origin) {
   };
   if (origin && ALLOWED_ORIGINS.has(origin)) {
     headers["access-control-allow-origin"] = origin;
-    headers["access-control-allow-methods"] = "POST, OPTIONS";
+    headers["access-control-allow-methods"] = "GET, POST, OPTIONS";
     headers["access-control-allow-headers"] = "content-type";
     headers["access-control-max-age"] = "86400";
   }
@@ -71,19 +71,61 @@ export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
     const url = new URL(request.url);
-    if (url.pathname !== "/send") return json({ ok: false, message: "Not found" }, 404, origin);
     if (request.method === "OPTIONS") {
       if (!ALLOWED_ORIGINS.has(origin)) return json({ ok: false }, 403);
       return new Response(null, { status: 204, headers: {
         "access-control-allow-origin": origin,
-        "access-control-allow-methods": "POST, OPTIONS",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
         "access-control-allow-headers": "content-type",
         "access-control-max-age": "86400",
         "vary": "Origin",
       }});
     }
-    if (request.method !== "POST") return json({ ok: false, message: "Method not allowed" }, 405, origin);
     if (!ALLOWED_ORIGINS.has(origin)) return json({ ok: false, message: "Origin not allowed" }, 403);
+
+    if (url.pathname === "/news") {
+      if (request.method !== "GET") return json({ ok: false, message: "Method not allowed" }, 405, origin);
+      try {
+        const upstream = await fetch("https://mokhtari.ir/api/media/news", {
+          headers: { "accept": "application/json" },
+          signal: AbortSignal.timeout(10000),
+        });
+        if (!upstream.ok) throw new Error("NEWS_UPSTREAM_HTTP_" + upstream.status);
+        const payload = await upstream.json();
+        if (!payload || payload.ok !== true || !Array.isArray(payload.news)) throw new Error("NEWS_UPSTREAM_INVALID");
+        const trustedHosts = new Set([
+          "www.isna.ir", "www.mehrnews.com", "www.tasnimnews.com",
+          "www.yjc.ir", "www.khabaronline.ir", "www.asriran.com", "www.tabnak.ir",
+        ]);
+        const news = payload.news.filter((item) => {
+          if (!item || typeof item.title !== "string" || typeof item.summary !== "string" || typeof item.url !== "string") return false;
+          try {
+            const parsed = new URL(item.url);
+            return parsed.protocol === "https:" && trustedHosts.has(parsed.hostname)
+              && Number.isFinite(Date.parse(item.publishedAt));
+          } catch { return false; }
+        }).slice(0, 100);
+        return new Response(JSON.stringify({ ok: true, news }), {
+          status: 200,
+          headers: {
+            "content-type": "application/json; charset=utf-8",
+            "cache-control": "public, max-age=180, s-maxage=300",
+            "access-control-allow-origin": origin,
+            "vary": "Origin",
+            "x-content-type-options": "nosniff",
+          },
+        });
+      } catch (error) {
+        console.error("Legal news proxy failed", JSON.stringify({
+          name: error && error.name ? String(error.name) : "Error",
+          message: error && error.message ? String(error.message).slice(0, 200) : "Unknown error",
+        }));
+        return json({ ok: false, message: "دریافت خبرها در حال حاضر ممکن نیست." }, 503, origin);
+      }
+    }
+
+    if (url.pathname !== "/send") return json({ ok: false, message: "Not found" }, 404, origin);
+    if (request.method !== "POST") return json({ ok: false, message: "Method not allowed" }, 405, origin);
     if (!env.RESEND_API_KEY) return json({ ok: false, message: "Email service is not configured" }, 503, origin);
 
     const contentType = request.headers.get("content-type") || "";

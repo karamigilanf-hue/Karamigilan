@@ -51,10 +51,27 @@ test('contact and appointment forms use the email worker', async () => {
     readFile(join(root,'appointment.html'),'utf8'),
     readFile(join(root,'email-worker/src/index.js'),'utf8')
   ]);
-  assert.match(contact, /id="consultation-request"/);
+  assert.match(contact, /href="tel:\+989120834322"/);
+  assert.match(contact, /mailto:info@karamigilan\.ir/);
   assert.match(appointment, /id="appointment-request"/);
-  assert.match(contact, /https:\/\/mail\.karamigilan\.ir\/send|consultation-request/);
   assert.match(appointment, /https:\/\/mail\.karamigilan\.ir\/send/);
   assert.match(worker, /env\.RESEND_API_KEY/);
   assert.match(worker, /api\.resend\.com\/emails/);
+});
+
+
+test('legal news page renders the latest ten relevant items through the mail worker', async () => {
+  const [news, worker] = await Promise.all([
+    readFile(join(root,'news.html'),'utf8'),
+    readFile(join(root,'email-worker/src/index.js'),'utf8')
+  ]);
+  assert.match(news, /https:\/\/mail\.karamigilan\.ir\/news/);
+  assert.match(news, /legalTitle\.test\(title\)/);
+  assert.match(news, /\.slice\(0,10\)/);
+  assert.match(news, /item\.source/);
+  assert.match(news, /item\.publishedAt/);
+  assert.match(worker, /url\.pathname === "\/news"/);
+  assert.match(worker, /https:\/\/mokhtari\.ir\/api\/media\/news/);
+  assert.match(worker, /trustedHosts/);
+  assert.match(worker, /GET, POST, OPTIONS/);
 });
