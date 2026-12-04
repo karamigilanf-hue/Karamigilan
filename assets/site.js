@@ -30,10 +30,10 @@ if(toggle&&nav){
 
 // Add a language switcher to every existing Persian page without changing its layout.
 const currentPath=window.location.pathname;
-if(!currentPath.startsWith('/en/')&&!document.querySelector('.language-switch')){
+if(!currentPath.startsWith('/en/')&&!document.querySelector('.language-switch,.jx-language-switch')){
  const languageLink=document.createElement('a');
  languageLink.className='language-switch'; languageLink.href='/en/'+(currentPath==='/'?'':currentPath.slice(1));
- languageLink.textContent='English'; languageLink.style.cssText='display:inline-flex;align-items:center;border:1px solid #b18c52;border-radius:4px;padding:5px 9px;color:#b18c52;font-size:11px;white-space:nowrap;'; languageLink.setAttribute('lang','en'); languageLink.setAttribute('aria-label','View this page in English');
+ languageLink.textContent='EN | FA'; languageLink.style.cssText='display:inline-flex;align-items:center;border:1px solid #d5e4ef;border-radius:18px;padding:5px 10px;color:#fff;font-size:11px;white-space:nowrap;'; languageLink.setAttribute('lang','en'); languageLink.setAttribute('aria-label','Switch language');
  const target=document.querySelector('.nav');
  if(target)target.append(languageLink);
 }
