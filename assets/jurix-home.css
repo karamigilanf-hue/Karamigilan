@@ -233,3 +233,10 @@ html,body{max-width:100%;overflow-x:clip}
   border:0!important;border-radius:0!important;background:transparent!important;
   padding:0!important;box-shadow:none!important;
 }
+
+
+/* Restore the soft fade at the lower edge of the homepage portrait. */
+.jx-hero .jx-photo-frame img{
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 76%,rgba(0,0,0,.92) 82%,rgba(0,0,0,.62) 89%,rgba(0,0,0,.24) 96%,transparent 100%)!important;
+  mask-image:linear-gradient(to bottom,#000 0%,#000 76%,rgba(0,0,0,.92) 82%,rgba(0,0,0,.62) 89%,rgba(0,0,0,.24) 96%,transparent 100%)!important;
+}
