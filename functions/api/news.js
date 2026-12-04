@@ -94,11 +94,12 @@ function normalizeTitle(value) {
 }
 
 function storyTokens(item) {
-  const stop = new Set(["در", "به", "از", "و", "را", "که", "این", "یک", "با", "برای", "بر", "تا", "شد", "شده", "کرد", "کرده"]);
+  const stop = new Set(["در", "به", "از", "و", "را", "که", "این", "یک", "با", "برای", "بر", "تا", "شد", "شده", "کرد", "کرده", "شدند"]);
   return new Set(item.title
     .toLocaleLowerCase("fa")
     .replace(/[،؛:,.!?؟"'«»()\[\]{}]/g, " ")
     .split(/\s+/)
+    .map((token) => token === "دستگیری" ? "دستگیر" : token.replace(/(?:های|ها|ان|ات|گان)$/u, ""))
     .filter((token) => token.length > 1 && !stop.has(token)));
 }
 
@@ -132,7 +133,7 @@ async function readSource(source) {
 
 export async function onRequestGet({ request }) {
   const cache = caches.default;
-  const cacheKey = new Request(new URL(request.url).origin + "/api/news?v=7");
+  const cacheKey = new Request(new URL(request.url).origin + "/api/news?v=8");
   const cached = await cache.match(cacheKey);
   if (cached) return cached;
 
