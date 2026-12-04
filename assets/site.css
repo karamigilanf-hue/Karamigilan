@@ -145,3 +145,18 @@ h1{font-size:clamp(32px,4vw,54px);line-height:1.55;font-weight:650;letter-spacin
  .jx-mark,.brand-mark{width:36px!important;height:36px!important;min-width:36px!important;flex-basis:36px!important}
  .jx-mark::before,.brand-mark::before{width:25px!important;height:25px!important}
 }
+
+
+/* One shared navigation layout for every page template. */
+.site-header,.jx-header{min-height:78px;box-sizing:border-box}
+.site-header .nav,.jx-header .nav{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:clamp(9px,1.25vw,18px);font-size:11px;line-height:1.5}
+.site-header .nav a,.jx-header .nav a{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:38px;padding:7px 2px}
+.site-header .nav a.nav-cta,.jx-header .nav a.nav-cta{padding:9px 13px;border-radius:8px;min-height:38px}
+@media(max-width:1100px) and (min-width:901px){.site-header,.jx-header{gap:10px;padding-inline:16px}.site-header .nav,.jx-header .nav{gap:8px;font-size:10px}.site-header .nav a.nav-cta,.jx-header .nav a.nav-cta{padding-inline:9px}}
+@media(max-width:900px){
+.site-header,.jx-header{height:72px;min-height:72px}
+.site-header .nav,.jx-header .nav{display:none;position:absolute;top:100%;right:0;left:0;flex-direction:column;align-items:stretch;justify-content:flex-start;flex-wrap:nowrap;gap:8px;padding:14px 20px 20px;background:#fff;border-top:1px solid #e6e2d9;box-shadow:0 18px 30px #101d2d15;z-index:50}
+.site-header .nav.open,.jx-header .nav.open{display:flex}
+.site-header .nav a,.jx-header .nav a{width:100%;justify-content:flex-start;min-height:42px;padding:9px 10px}
+.site-header .nav a.nav-cta,.jx-header .nav a.nav-cta{justify-content:center}
+}
