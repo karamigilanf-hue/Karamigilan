@@ -198,3 +198,8 @@ html,body{max-width:100%;overflow-x:clip}
 @media(prefers-reduced-motion:reduce){
   .jx-hero .jx-photo-frame img,.jx-hero::after{transition:none!important}
 }
+
+/* Clearly visible language selector in the Persian navigation. */
+.jx-header .jx-language-switch,.jx-header .language-switch{display:inline-flex;align-items:center;justify-content:center;border:1px solid #e3c895;border-radius:20px;padding:6px 12px;color:#fff!important;font:600 11px Arial,sans-serif;letter-spacing:.3px;white-space:nowrap;line-height:1.4}
+.jx-header .jx-language-switch:hover,.jx-header .language-switch:hover{background:#fff;color:#244765!important}
+@media(max-width:900px){.jx-header .jx-language-switch,.jx-header .language-switch{margin:5px 0 8px;align-self:flex-start}}
