@@ -90,3 +90,17 @@ test('RSS parser extracts a Persian headline, summary, source and date', async (
   assert.match(items[0].summary, /گزارش تازه/);
   assert.ok(items[0].publishedAt);
 });
+
+
+test('RSS aggregation suppresses near-duplicate headlines from different sources', async () => {
+  const { isDuplicateStory } = await import('../functions/api/news.js');
+  const first = {
+    title: 'دستگیری عوامل حمله به یک خوابگاه دانشجویی دخترانه در کرمانشاه',
+    summary: ''
+  };
+  const second = {
+    title: 'عوامل حمله به خوابگاه دخترانه در کرمانشاه دستگیر شدند',
+    summary: ''
+  };
+  assert.equal(isDuplicateStory(second, [first]), true);
+});
