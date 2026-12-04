@@ -58,3 +58,18 @@ test('contact and appointment forms use the email worker', async () => {
   assert.match(worker, /env\.RESEND_API_KEY/);
   assert.match(worker, /api\.resend\.com\/emails/);
 });
+
+
+test('news page displays the live daily legal RSS section', async () => {
+  const html = await readFile(join(root, 'news.html'), 'utf8');
+  const api = await readFile(join(root, 'functions/api/news.js'), 'utf8');
+  const client = await readFile(join(root, 'assets/news.js'), 'utf8');
+  assert.match(html, /id="daily-news-list"/);
+  assert.match(html, /۱۰ خبر حقوقی و قضایی روز/);
+  assert.match(html, /\/assets\/news\.js/);
+  assert.match(api, /https:\/\/www\.isna\.ir\/rss/);
+  assert.match(api, /slice\(0, 10\)/);
+  assert.match(api, /24 \* 60 \* 60 \* 1000/);
+  assert.match(client, /fetch\("\/api\/news"/);
+  assert.match(client, /noopener noreferrer/);
+});
