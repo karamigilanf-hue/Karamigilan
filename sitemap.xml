@@ -1,11 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://karamigilan.ir/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
-<url><loc>https://karamigilan.ir/about.html</loc><lastmod>2026-12-03</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
-<url><loc>https://karamigilan.ir/services.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-<url><loc>https://karamigilan.ir/contact.html</loc><lastmod>2026-12-03</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>https://karamigilan.ir/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>1.0</priority><xhtml:link rel="alternate" hreflang="fa-IR" href="https://karamigilan.ir/"/><xhtml:link rel="alternate" hreflang="en" href="https://karamigilan.ir/en/"/></url>
+<url><loc>https://karamigilan.ir/en/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.9</priority><xhtml:link rel="alternate" hreflang="fa-IR" href="https://karamigilan.ir/"/><xhtml:link rel="alternate" hreflang="en" href="https://karamigilan.ir/en/"/></url>
+<url><loc>https://karamigilan.ir/about.html</loc><lastmod>2026-12-03</lastmod><changefreq>yearly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="fa-IR" href="https://karamigilan.ir/about.html"/><xhtml:link rel="alternate" hreflang="en" href="https://karamigilan.ir/en/about.html"/></url>
+<url><loc>https://karamigilan.ir/en/about.html</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="fa-IR" href="https://karamigilan.ir/about.html"/><xhtml:link rel="alternate" hreflang="en" href="https://karamigilan.ir/en/about.html"/></url>
+<url><loc>https://karamigilan.ir/services.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.9</priority><xhtml:link rel="alternate" hreflang="fa-IR" href="https://karamigilan.ir/services.html"/><xhtml:link rel="alternate" hreflang="en" href="https://karamigilan.ir/en/services.html"/></url>
+<url><loc>https://karamigilan.ir/en/services.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="fa-IR" href="https://karamigilan.ir/services.html"/><xhtml:link rel="alternate" hreflang="en" href="https://karamigilan.ir/en/services.html"/></url>
+<url><loc>https://karamigilan.ir/contact.html</loc><lastmod>2026-12-03</lastmod><changefreq>yearly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="fa-IR" href="https://karamigilan.ir/contact.html"/><xhtml:link rel="alternate" hreflang="en" href="https://karamigilan.ir/en/contact.html"/></url>
+<url><loc>https://karamigilan.ir/en/contact.html</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="fa-IR" href="https://karamigilan.ir/contact.html"/><xhtml:link rel="alternate" hreflang="en" href="https://karamigilan.ir/en/contact.html"/></url>
 <url><loc>https://karamigilan.ir/privacy.html</loc><lastmod>2026-12-03</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+<url><loc>https://karamigilan.ir/en/privacy.html</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
 <url><loc>https://karamigilan.ir/articles/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://karamigilan.ir/en/articles/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
 <url><loc>https://karamigilan.ir/articles/preparing-for-legal-consultation.html</loc><lastmod>2026-12-03</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
 <url><loc>https://karamigilan.ir/articles/contract-signing-checklist.html</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
 <url><loc>https://karamigilan.ir/articles/returned-cheque-guide.html</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
@@ -18,4 +25,5 @@
 <url><loc>https://karamigilan.ir/articles/judicial-notice-explained.html</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
 <url><loc>https://karamigilan.ir/appointment.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://karamigilan.ir/news.html</loc><lastmod>2026-12-03</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+<url><loc>https://karamigilan.ir/en/news.html</loc><lastmod>2026-12-05</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
 </urlset>
