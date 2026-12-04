@@ -184,3 +184,17 @@ html,body{max-width:100%;overflow-x:clip}
 .jx-header .jx-nav .nav-cta:hover{background:#eaf2f8!important;color:#244765!important}
 .jx-header .menu-toggle i{background:#fff!important}
 @media(max-width:900px){.jx-header .jx-nav{background:#477ca9!important;border-top:1px solid #ffffff33!important}.jx-header .jx-nav a{color:#fff!important}.jx-header .jx-nav a.nav-cta{background:#fff!important;color:#244765!important}}
+
+
+/* Fade only the lower edge of the homepage portrait into the hero background. */
+.jx-hero .jx-photo-frame img{
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 76%,rgba(0,0,0,.92) 82%,rgba(0,0,0,.62) 89%,rgba(0,0,0,.24) 96%,transparent 100%)!important;
+  mask-image:linear-gradient(to bottom,#000 0%,#000 76%,rgba(0,0,0,.92) 82%,rgba(0,0,0,.62) 89%,rgba(0,0,0,.24) 96%,transparent 100%)!important;
+}
+.jx-hero::after{
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 76%,rgba(0,0,0,.92) 82%,rgba(0,0,0,.62) 89%,rgba(0,0,0,.24) 96%,transparent 100%)!important;
+  mask-image:linear-gradient(to bottom,#000 0%,#000 76%,rgba(0,0,0,.92) 82%,rgba(0,0,0,.62) 89%,rgba(0,0,0,.24) 96%,transparent 100%)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .jx-hero .jx-photo-frame img,.jx-hero::after{transition:none!important}
+}
