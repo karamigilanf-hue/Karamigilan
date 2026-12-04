@@ -95,11 +95,11 @@ test('RSS parser extracts a Persian headline, summary, source and date', async (
 test('RSS aggregation suppresses near-duplicate headlines from different sources', async () => {
   const { isDuplicateStory } = await import('../functions/api/news.js');
   const first = {
-    title: 'دستگیری عوامل حمله به یک خوابگاه دانشجویی دخترانه در کرمانشاه',
+    title: 'دستگیری دو جوان مهاجم به خوابگاه دخترانه فاطمیه کرمانشاه',
     summary: ''
   };
   const second = {
-    title: 'عوامل حمله به خوابگاه دخترانه در کرمانشاه دستگیر شدند',
+    title: 'دستگیری عوامل حمله به یک خوابگاه دانشجویی دخترانه در کرمانشاه',
     summary: ''
   };
   assert.equal(isDuplicateStory(second, [first]), true);
