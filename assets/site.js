@@ -28,14 +28,23 @@ if(toggle&&nav){
  });
 }
 
-// Add a language switcher to every existing Persian page without changing its layout.
+// Keep exactly one unframed language switcher in the navigation on both languages.
 const currentPath=window.location.pathname;
-if(!currentPath.startsWith('/en/')&&!document.querySelector('.language-switch,.jx-language-switch')){
- const languageLink=document.createElement('a');
- languageLink.className='language-switch'; languageLink.href='/en/'+(currentPath==='/'?'':currentPath.slice(1));
- languageLink.textContent='EN | FA'; languageLink.style.cssText='display:inline-flex;align-items:center;border:1px solid #d5e4ef;border-radius:18px;padding:5px 10px;color:#fff;font-size:11px;white-space:nowrap;'; languageLink.setAttribute('lang','en'); languageLink.setAttribute('aria-label','Switch language');
- const target=document.querySelector('.nav');
- if(target)target.append(languageLink);
+const isEnglish=currentPath==='/en'||currentPath.startsWith('/en/');
+const persianPath=isEnglish?(currentPath.replace(/^\/en(?=\/|$)/,'')||'/'):currentPath;
+const englishPath='/en'+(currentPath==='/'?'':currentPath);
+const navTarget=document.querySelector('.jx-nav,.nav');
+if(navTarget){
+ const candidates=[...navTarget.querySelectorAll('a.language-switch,a.jx-language-switch,a[lang="en"],a[lang="fa"],a[aria-label*="language" i]')];
+ const switcher=candidates.shift()||document.createElement('a');
+ candidates.forEach(item=>item.remove());
+ switcher.className='language-switch';
+ switcher.href=isEnglish?persianPath:englishPath;
+ switcher.textContent='EN | FA';
+ switcher.removeAttribute('style');
+ switcher.setAttribute('lang','en');
+ switcher.setAttribute('aria-label','Switch language');
+ if(!switcher.isConnected)navTarget.append(switcher);
 }
 const requestForm=document.getElementById('consultation-request');
 if(requestForm){
