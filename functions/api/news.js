@@ -5,16 +5,18 @@ const SOURCES = [
   { name: "باشگاه خبرنگاران جوان", url: "https://www.yjc.ir/fa/rss/allnews" },
   { name: "خبرآنلاین", url: "https://www.khabaronline.ir/rss" },
   { name: "عصر ایران", url: "https://www.asriran.com/fa/rss/allnews" },
-  { name: "تابناک", url: "https://www.tabnak.ir/fa/rss/allnews" }
+  { name: "تابناک", url: "https://www.tabnak.ir/fa/rss/allnews" },
+  { name: "خبرگزاری میزان", url: "https://www.mizanonline.ir/fa/rss/allnews" }
 ];
 
-const LEGAL_TERMS = [
+const LEGAL_TITLE_TERMS = [
   "حقوقی", "قضایی", "قوه قضاییه", "دادگستری", "دادگاه", "دادسرا",
   "دادستان", "قاضی", "وکیل", "وکالت", "قانون", "قوانین", "مقررات",
   "لایحه", "مجلس", "دیوان عالی", "دیوان عدالت", "شورای نگهبان",
   "رأی وحدت رویه", "آیین‌نامه", "آیین نامه", "دادرسی", "کیفری",
   "جرم", "جرائم", "مجازات", "محکوم", "متهم", "بازداشت", "زندانی",
-  "سازمان بازرسی", "ثبت اسناد", "تعزیرات", "پرونده قضایی", "قانون‌گذاری"
+  "سازمان بازرسی", "ثبت اسناد", "تعزیرات", "پرونده قضایی", "قانون‌گذاری",
+  "دستگیری", "دستگیر", "شکایت", "حکم", "ضمانت", "کمیسیون قضایی", "تخلفات"
 ];
 
 function decodeEntities(value) {
@@ -83,8 +85,8 @@ export function parseFeed(xml, source) {
 }
 
 function relevant(item) {
-  const text = (item.title + " " + item.summary).toLocaleLowerCase("fa");
-  return LEGAL_TERMS.some((term) => text.includes(term));
+  const title = item.title.toLocaleLowerCase("fa");
+  return LEGAL_TITLE_TERMS.some((term) => title.includes(term));
 }
 
 function normalizeTitle(value) {
@@ -110,7 +112,7 @@ async function readSource(source) {
 
 export async function onRequestGet({ request }) {
   const cache = caches.default;
-  const cacheKey = new Request(new URL(request.url).origin + "/api/news?v=2");
+  const cacheKey = new Request(new URL(request.url).origin + "/api/news?v=3");
   const cached = await cache.match(cacheKey);
   if (cached) return cached;
 
