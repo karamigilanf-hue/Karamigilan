@@ -8,7 +8,7 @@ a{color:inherit;text-decoration:none}*{box-sizing:border-box}
 .brand{display:flex;align-items:center;gap:10px;color:#fff}.brand b,.brand small{display:block}.brand b{font:700 14px Georgia,serif;color:#fff}.brand small{font:10px Georgia,serif;color:#e0ebf4}.brand-mark{width:40px;height:40px;border:1px solid #d5e4ef;border-radius:50%;display:grid;place-items:center;background:transparent;color:#fff;font:600 14px Georgia}
 .nav{display:flex;align-items:center;gap:clamp(10px,1.6vw,22px);font:12px Georgia,serif;color:#eef5fb}.nav a{color:#eef5fb;white-space:nowrap;transition:color .2s}.nav a:hover,.nav a.active,.nav a[aria-current=page]{color:#fff;text-decoration:underline;text-decoration-color:#dceaf5;text-underline-offset:7px}.nav .nav-cta{background:#fff;color:#244765;border-radius:22px;padding:10px 18px}.nav .nav-cta:hover{background:#eaf2f8;color:#244765}
 .language-switch,.jx-language-switch{border:1px solid #d5e4ef;border-radius:18px;padding:5px 10px;color:#fff!important;font:600 11px Arial,sans-serif;white-space:nowrap;text-decoration:none!important}
-.hero{position:relative;isolation:isolate;min-height:260px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(110deg,rgba(25,63,98,.83),rgba(19,49,78,.66)),url("https://images.unsplash.com/photo-1701605919891-1824e8dae598?auto=format&fit=crop&fm=jpg&q=80&w=1800") center 48%/cover;color:#fff;padding:54px 0}
+.hero{position:relative;isolation:isolate;min-height:260px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(110deg,rgba(25,63,98,.83),rgba(19,49,78,.66)),url("/assets/images/lawyer-at-desk.webp") center 48%/cover;color:#fff;padding:54px 0}
 .hero>.wrap{position:relative;z-index:1;width:min(1190px,calc(100% - 48px));margin-inline:auto}
 .eyebrow{color:#d9eafa;letter-spacing:1.2px;text-transform:uppercase;font:11px Arial,sans-serif}.hero h1{color:#fff;font-size:clamp(28px,3.4vw,42px);line-height:1.35;max-width:900px;margin:15px 0;text-shadow:0 2px 18px #0003}.hero p{color:#f0f6fb;font-size:13px;max-width:720px}
 .content{width:min(1190px,calc(100% - 48px));max-width:1190px;padding:48px 0 78px;margin-inline:auto}.content h2{color:#244c70;font-size:20px;margin:30px 0 8px}.content p,.content li{color:#61778d}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0}.card,.office{background:#fff;border:1px solid #dce6ef;border-radius:14px;padding:22px;box-shadow:0 8px 24px rgba(36,71,101,.045)}.card h3,.office h3{color:#244c70;font-size:17px;margin:0 0 8px}.card p,.office p{font-size:13px}.panel{background:#e8f0f6;border:1px solid #d5e4ef;border-left:3px solid #5689b7;border-radius:12px;padding:18px 22px;margin:25px 0;color:#365d7e}.button{display:inline-flex;align-items:center;justify-content:center;background:#477ca9;color:#fff;padding:11px 18px;border-radius:8px;font:600 12px Georgia,serif}.button:hover{background:#315f89}
@@ -220,13 +220,13 @@ body:has(main.content-page)>main.content-page table{
 .page-hero .eyebrow{color:#d9eafa!important;letter-spacing:1.2px}
 .page-hero h1{color:#fff!important;font-size:clamp(28px,3.4vw,42px)!important;line-height:1.35;text-shadow:0 2px 18px rgba(0,0,0,.22);max-width:900px}
 .page-hero p{color:#f0f6fb!important;font-size:13px;max-width:720px;text-shadow:0 1px 10px rgba(0,0,0,.2)}
-.page-hero.hero-about{--interior-hero-image:url("https://images.unsplash.com/photo-1701605919891-1824e8dae598?auto=format&fit=crop&fm=jpg&q=80&w=1800")}
-.page-hero.hero-services{--interior-hero-image:url("https://images.unsplash.com/photo-1774898988393-5c752e4d55e9?auto=format&fit=crop&fm=jpg&q=80&w=1800")}
-.page-hero.hero-appointment{--interior-hero-image:url("https://images.unsplash.com/photo-1660784670019-33a36fd82515?auto=format&fit=crop&fm=jpg&q=80&w=1800")}
-.page-hero.hero-contact{--interior-hero-image:url("https://images.unsplash.com/photo-1701605919891-1824e8dae598?auto=format&fit=crop&fm=jpg&q=80&w=1800")}
-.page-hero.hero-news{--interior-hero-image:url("https://images.unsplash.com/photo-1774898988393-5c752e4d55e9?auto=format&fit=crop&fm=jpg&q=80&w=1800")}
-.page-hero.hero-privacy{--interior-hero-image:url("https://images.unsplash.com/photo-1660784670019-33a36fd82515?auto=format&fit=crop&fm=jpg&q=80&w=1800")}
-.page-hero.hero-articles{--interior-hero-image:url("https://images.unsplash.com/photo-1774898988393-5c752e4d55e9?auto=format&fit=crop&fm=jpg&q=80&w=1800")}
+.page-hero.hero-about{--interior-hero-image:url("/assets/images/lawyer-at-desk.webp")}
+.page-hero.hero-services{--interior-hero-image:url("/assets/images/justice-scales.webp")}
+.page-hero.hero-appointment{--interior-hero-image:url("/assets/images/legal-consultation.webp")}
+.page-hero.hero-contact{--interior-hero-image:url("/assets/images/lawyer-at-desk.webp")}
+.page-hero.hero-news{--interior-hero-image:url("/assets/images/justice-scales.webp")}
+.page-hero.hero-privacy{--interior-hero-image:url("/assets/images/legal-consultation.webp")}
+.page-hero.hero-articles{--interior-hero-image:url("/assets/images/justice-scales.webp")}
 @media(max-width:760px){
  .page-hero{min-height:210px;padding:38px 0!important;background-position:center!important}
  .page-hero>.wrap{width:calc(100% - 34px)}
