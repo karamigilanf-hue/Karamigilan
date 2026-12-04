@@ -51,9 +51,9 @@ test('contact and appointment forms use the email worker', async () => {
     readFile(join(root,'appointment.html'),'utf8'),
     readFile(join(root,'email-worker/src/index.js'),'utf8')
   ]);
-  assert.match(contact, /id="consultation-request"/);
+  assert.match(contact, /href="tel:\+989120834322"/);
+  assert.match(contact, /mailto:info@karamigilan\.ir/);
   assert.match(appointment, /id="appointment-request"/);
-  assert.match(contact, /https:\/\/mail\.karamigilan\.ir\/send|consultation-request/);
   assert.match(appointment, /https:\/\/mail\.karamigilan\.ir\/send/);
   assert.match(worker, /env\.RESEND_API_KEY/);
   assert.match(worker, /api\.resend\.com\/emails/);
