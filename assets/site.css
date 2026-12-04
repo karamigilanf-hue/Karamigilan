@@ -104,3 +104,19 @@ h1{font-size:clamp(32px,4vw,54px);line-height:1.55;font-weight:650;letter-spacin
   border:1px solid #c5a36d!important;
   border-radius:50%!important;
 }
+
+
+/* Custom lawyer silhouette logo, shared by every header and footer. */
+.jx-mark,.brand-mark{
+  width:54px!important;height:54px!important;min-width:54px!important;
+  border:0!important;border-radius:50%!important;overflow:visible!important;
+  background:transparent url("/assets/logo-frank-karami.svg") center/contain no-repeat!important;
+  box-shadow:0 0 0 1px #d5b477,0 0 16px #d5b47745;
+  color:transparent!important;
+}
+.jx-mark::before,.brand-mark::before{content:none!important;display:none!important}
+.jx-brand,.brand{display:inline-flex;align-items:center;gap:12px}
+@media(max-width:600px){
+  .jx-mark,.brand-mark{width:43px!important;height:43px!important;min-width:43px!important}
+  .jx-brand,.brand{gap:9px}
+}
