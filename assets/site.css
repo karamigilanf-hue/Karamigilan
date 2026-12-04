@@ -160,3 +160,53 @@ h1{font-size:clamp(32px,4vw,54px);line-height:1.55;font-weight:650;letter-spacin
 .site-header .nav a,.jx-header .nav a{width:100%;justify-content:flex-start;min-height:42px;padding:9px 10px}
 .site-header .nav a.nav-cta,.jx-header .nav a.nav-cta{justify-content:center}
 }
+
+/* Reliable mobile navigation: explicit stacking, visibility and touch target. */
+@media (max-width: 900px) {
+  .site-header .menu-toggle,
+  .jx-header .menu-toggle {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 10px;
+    position: relative;
+    z-index: 1001;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .site-header .menu-toggle i,
+  .jx-header .menu-toggle i {
+    display: block;
+    width: 22px;
+    height: 2px;
+    flex: 0 0 2px;
+    border-radius: 2px;
+  }
+  .site-header .nav,
+  .jx-header .nav {
+    display: none !important;
+    position: absolute !important;
+    top: 100% !important;
+    right: 0 !important;
+    left: 0 !important;
+    z-index: 1000 !important;
+    max-height: calc(100vh - 72px);
+    overflow-y: auto;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .site-header .nav.open,
+  .jx-header .nav.open {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+}
