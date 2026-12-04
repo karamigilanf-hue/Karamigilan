@@ -95,14 +95,14 @@ function normalizeTitle(value) {
 
 function storyTokens(item) {
   const stop = new Set(["در", "به", "از", "و", "را", "که", "این", "یک", "با", "برای", "بر", "تا", "شد", "شده", "کرد", "کرده"]);
-  return new Set((item.title + " " + item.summary)
+  return new Set(item.title
     .toLocaleLowerCase("fa")
     .replace(/[،؛:,.!?؟"'«»()\[\]{}]/g, " ")
     .split(/\s+/)
     .filter((token) => token.length > 1 && !stop.has(token)));
 }
 
-function isDuplicateStory(item, accepted) {
+export function isDuplicateStory(item, accepted) {
   const current = storyTokens(item);
   for (const previous of accepted) {
     const other = storyTokens(previous);
@@ -132,7 +132,7 @@ async function readSource(source) {
 
 export async function onRequestGet({ request }) {
   const cache = caches.default;
-  const cacheKey = new Request(new URL(request.url).origin + "/api/news?v=5");
+  const cacheKey = new Request(new URL(request.url).origin + "/api/news?v=6");
   const cached = await cache.match(cacheKey);
   if (cached) return cached;
 
