@@ -171,3 +171,16 @@ html,body{max-width:100%;overflow-x:clip}
 .jx-header .jx-nav .nav-cta{background:#244765!important;color:#fff!important}
 .jx-header .jx-nav .nav-cta:hover{background:#315f89!important;color:#fff!important}
 @media(max-width:900px){.jx-header .jx-nav{background:#fff!important}.jx-header .jx-nav a{color:#244765!important}.jx-header .jx-nav a.nav-cta{background:#244765!important;color:#fff!important}}
+
+
+/* Match the homepage header and mobile menu to the blue interior-page header. */
+.jx-header{background:#4d7fae!important;color:#fff!important;border:0!important;box-shadow:0 5px 18px rgba(23,59,91,.10)!important}
+.jx-header .jx-brand,.jx-header .jx-brand b{color:#fff!important}
+.jx-header .jx-brand small{color:#e0ebf4!important}
+.jx-header .jx-mark{color:#fff!important;border-color:#d5e4ef!important}
+.jx-header .jx-nav,.jx-header .jx-nav a{color:#eef5fb!important}
+.jx-header .jx-nav a:hover,.jx-header .jx-nav a.active,.jx-header .jx-nav a[aria-current=page]{color:#fff!important;text-decoration:underline;text-decoration-color:#dceaf5;text-underline-offset:7px}
+.jx-header .jx-nav .nav-cta{background:#fff!important;color:#244765!important;border-radius:22px!important;text-decoration:none!important}
+.jx-header .jx-nav .nav-cta:hover{background:#eaf2f8!important;color:#244765!important}
+.jx-header .menu-toggle i{background:#fff!important}
+@media(max-width:900px){.jx-header .jx-nav{background:#477ca9!important;border-top:1px solid #ffffff33!important}.jx-header .jx-nav a{color:#fff!important}.jx-header .jx-nav a.nav-cta{background:#fff!important;color:#244765!important}}
