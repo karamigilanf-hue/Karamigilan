@@ -103,3 +103,38 @@ body:has(main.content-page)>.jx-footer>.jx-wrap{
     background:transparent;padding:0;box-shadow:none;
   }
 }
+
+
+/* Keep all English page content inside the same centered content width as the homepage. */
+body:has(main.content-page)>main.content-page{
+  width:100%;max-width:none;
+  padding-inline:max(24px,calc((100% - 1190px)/2));
+}
+body:has(main.content-page)>main.content-page>*{
+  min-width:0;max-width:100%;overflow-wrap:anywhere;
+}
+body:has(main.content-page)>main.content-page p,
+body:has(main.content-page)>main.content-page li,
+body:has(main.content-page)>main.content-page h1,
+body:has(main.content-page)>main.content-page h2,
+body:has(main.content-page)>main.content-page h3,
+body:has(main.content-page)>main.content-page a{
+  max-width:100%;overflow-wrap:anywhere;word-break:normal;
+}
+body:has(main.content-page)>main.content-page .grid{
+  width:100%;grid-template-columns:repeat(2,minmax(0,1fr));
+}
+body:has(main.content-page)>main.content-page .office,
+body:has(main.content-page)>main.content-page .card,
+body:has(main.content-page)>main.content-page .panel{
+  min-width:0;max-width:100%;overflow-wrap:anywhere;
+}
+body:has(main.content-page)>main.content-page img,
+body:has(main.content-page)>main.content-page iframe,
+body:has(main.content-page)>main.content-page table{
+  max-width:100%;
+}
+@media(max-width:760px){
+  body:has(main.content-page)>main.content-page{padding-inline:17px}
+  body:has(main.content-page)>main.content-page .grid{grid-template-columns:minmax(0,1fr)}
+}
