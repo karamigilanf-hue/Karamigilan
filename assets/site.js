@@ -12,6 +12,16 @@ if(toggle&&nav){
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('open')){closeMenu();toggle.focus();}});
  document.addEventListener('click',event=>{if(nav.classList.contains('open')&&!nav.contains(event.target)&&!toggle.contains(event.target))closeMenu();});
 }
+
+// Add a language switcher to every existing Persian page without changing its layout.
+const currentPath=window.location.pathname;
+if(!currentPath.startsWith('/en/')&&!document.querySelector('.language-switch')){
+ const languageLink=document.createElement('a');
+ languageLink.className='language-switch'; languageLink.href='/en/'+(currentPath==='/'?'':currentPath.replace(/^\\//,''));
+ languageLink.textContent='English'; languageLink.setAttribute('lang','en'); languageLink.setAttribute('aria-label','View this page in English');
+ const target=document.querySelector('.nav');
+ if(target)target.append(languageLink);
+}
 const requestForm=document.getElementById('consultation-request');
 if(requestForm){
  const status=document.getElementById('consultation-status');
