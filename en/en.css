@@ -138,3 +138,42 @@ body:has(main.content-page)>main.content-page table{
   body:has(main.content-page)>main.content-page{padding-inline:17px}
   body:has(main.content-page)>main.content-page .grid{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* Homepage navigation: use the collapsible menu on tablets and all mobile widths. */
+@media(max-width:1100px){
+  .site-header{
+    height:72px!important;min-height:72px!important;
+    padding-inline:17px!important;position:relative!important;
+  }
+  .site-header .menu-toggle{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    flex:0 0 44px!important;width:44px!important;height:44px!important;
+    position:relative!important;z-index:1001!important;
+  }
+  .site-header .menu-toggle i{display:block!important;width:22px!important;height:2px!important;background:#fff!important}
+  .site-header .nav{
+    display:none!important;position:absolute!important;top:100%!important;
+    left:0!important;right:0!important;z-index:1000!important;
+    flex-direction:column!important;align-items:stretch!important;gap:8px!important;
+    padding:14px 20px 20px!important;background:#477ca9!important;
+    border-top:1px solid #ffffff33!important;box-shadow:0 14px 24px #173b5b2b!important;
+    max-height:calc(100vh - 72px)!important;overflow-y:auto!important;
+    visibility:hidden!important;opacity:0!important;pointer-events:none!important;
+  }
+  .site-header .nav.open{
+    display:flex!important;visibility:visible!important;opacity:1!important;
+    pointer-events:auto!important;
+  }
+  .site-header .nav a{
+    display:flex!important;width:100%!important;min-height:42px!important;
+    justify-content:flex-start!important;padding:9px 10px!important;color:#fff!important;
+  }
+  .site-header .nav a.nav-cta{
+    width:auto!important;align-self:flex-start!important;justify-content:center!important;
+    margin-top:6px!important;background:#fff!important;color:#244765!important;
+  }
+  .site-header .nav a.jx-language-switch{
+    width:auto!important;align-self:flex-start!important;margin:4px 10px 0!important;
+  }
+}
