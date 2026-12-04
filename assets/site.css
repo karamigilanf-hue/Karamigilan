@@ -123,3 +123,25 @@ h1{font-size:clamp(32px,4vw,54px);line-height:1.55;font-weight:650;letter-spacin
  .jx-mark,.brand-mark{width:42px!important;height:42px!important;min-width:42px!important;flex-basis:42px!important}
  .jx-brand,.brand{gap:8px}
 }
+
+
+/* Minimal white scales icon for header and footer branding. */
+.jx-mark,.brand-mark{
+  width:42px!important;height:42px!important;min-width:42px!important;
+  flex:0 0 42px!important;display:grid!important;place-items:center!important;
+  padding:0!important;border:0!important;border-radius:0!important;
+  overflow:visible!important;background:none!important;box-shadow:none!important;
+  color:#fff!important;font-size:0!important;line-height:0!important;
+}
+.jx-mark::before,.brand-mark::before{
+  content:""!important;display:block!important;
+  width:29px!important;height:29px!important;margin:0!important;
+  background-color:#fff!important;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 3v25M10 28h12M5 8h22M8 8 3 19m5-11 5 11M24 8l-5 11m5-11 5 11M2 19h12a6 6 0 0 1-12 0zm16 0h12a6 6 0 0 1-12 0z'/%3E%3C/svg%3E") center/contain no-repeat!important;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 3v25M10 28h12M5 8h22M8 8 3 19m5-11 5 11M24 8l-5 11m5-11 5 11M2 19h12a6 6 0 0 1-12 0zm16 0h12a6 6 0 0 1-12 0z'/%3E%3C/svg%3E") center/contain no-repeat!important;
+}
+.jx-brand,.brand{display:inline-flex;align-items:center;gap:9px;min-width:0}
+@media(max-width:600px){
+ .jx-mark,.brand-mark{width:36px!important;height:36px!important;min-width:36px!important;flex-basis:36px!important}
+ .jx-mark::before,.brand-mark::before{width:25px!important;height:25px!important}
+}
