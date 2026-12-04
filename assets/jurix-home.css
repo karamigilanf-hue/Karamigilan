@@ -159,15 +159,13 @@ html,body{max-width:100%;overflow-x:clip}
 }
 
 
-/* Match homepage navigation colors with the blue navigation used on interior pages. */
-.jx-header{background:#fff!important;border-bottom:1px solid #dce6ef!important;box-shadow:0 5px 18px #173b5b10}
-.jx-header .jx-brand{color:#183b60!important}
-.jx-header .jx-brand b{color:#183b60!important}
-.jx-header .jx-brand small{color:#607b95!important}
-.jx-header .jx-mark{color:#244765!important;border-color:#9bb5cc!important}
-.jx-header .jx-nav{color:#244765!important}
-.jx-header .jx-nav a{color:#244765!important}
-.jx-header .jx-nav a:hover,.jx-header .jx-nav a.active,.jx-header .jx-nav a[aria-current=page]{color:#477ca9!important}
-.jx-header .jx-nav .nav-cta{background:#244765!important;color:#fff!important}
-.jx-header .jx-nav .nav-cta:hover{background:#315f89!important;color:#fff!important}
-@media(max-width:900px){.jx-header .jx-nav{background:#fff!important}.jx-header .jx-nav a{color:#244765!important}.jx-header .jx-nav a.nav-cta{background:#244765!important;color:#fff!important}}
+/* Match the homepage header and navigation to the blue interior-page identity. */
+.jx-header{background:#477ca9!important;color:#fff!important;border-bottom:1px solid #315f89!important;box-shadow:0 5px 18px #173b5b18}
+.jx-header .jx-brand,.jx-header .jx-brand b,.jx-header .jx-mark{color:#fff!important}
+.jx-header .jx-brand small{color:#e0ebf4!important}
+.jx-header .jx-mark{border-color:#d5e4ef!important}
+.jx-header .jx-nav,.jx-header .jx-nav a{color:#fff!important}
+.jx-header .jx-nav a:hover,.jx-header .jx-nav a.active,.jx-header .jx-nav a[aria-current=page]{color:#e0ebf4!important}
+.jx-header .jx-nav .nav-cta{background:#fff!important;color:#244765!important;border-radius:22px}
+.jx-header .jx-nav .nav-cta:hover{background:#e8f0f6!important;color:#244765!important}
+@media(max-width:900px){.jx-header .jx-nav{background:#477ca9!important}.jx-header .jx-nav a{color:#fff!important}.jx-header .jx-nav a.nav-cta{background:#fff!important;color:#244765!important}}
