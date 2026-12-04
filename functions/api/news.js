@@ -108,7 +108,7 @@ export function isDuplicateStory(item, accepted) {
     const other = storyTokens(previous);
     let overlap = 0;
     for (const token of current) if (other.has(token)) overlap++;
-    if (overlap >= 5 && overlap / Math.min(current.size, other.size) >= 0.55) return true;
+    if (overlap >= 4 && overlap / Math.min(current.size, other.size) >= 0.55) return true;
   }
   return false;
 }
@@ -132,7 +132,7 @@ async function readSource(source) {
 
 export async function onRequestGet({ request }) {
   const cache = caches.default;
-  const cacheKey = new Request(new URL(request.url).origin + "/api/news?v=6");
+  const cacheKey = new Request(new URL(request.url).origin + "/api/news?v=7");
   const cached = await cache.match(cacheKey);
   if (cached) return cached;
 
