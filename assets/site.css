@@ -65,3 +65,28 @@ h1{font-size:clamp(32px,4vw,54px);line-height:1.55;font-weight:650;letter-spacin
 
 /* Footer: privacy, articles and contact links are not shown in the footer on any page. */
 .footer a[href^="/articles"],.footer a[href^="/privacy"],.footer a[href^="/contact"],.footer a[href^="../articles"],.footer a[href^="../privacy"],.footer a[href^="../contact"],.jx-footer a[href^="/articles"],.jx-footer a[href^="/privacy"],.jx-footer a[href^="/contact"]{display:none!important}
+
+
+/* Brand icon refinement: a balanced justice mark, centered in a true circle. */
+.jx-mark,
+.brand-mark{
+  border-radius:50%!important;
+  aspect-ratio:1;
+  flex:0 0 auto;
+  display:grid!important;
+  place-items:center!important;
+  overflow:hidden;
+}
+.jx-mark::before,
+.brand-mark::before{
+  width:26px!important;
+  height:26px!important;
+  display:block!important;
+  margin:0!important;
+  background-position:center!important;
+  background-size:contain!important;
+}
+@media(max-width:600px){
+  .brand-mark{width:39px;height:39px}
+  .brand-mark::before{width:25px!important;height:25px!important}
+}
