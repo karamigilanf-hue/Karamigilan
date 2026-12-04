@@ -18,7 +18,7 @@ const currentPath=window.location.pathname;
 if(!currentPath.startsWith('/en/')&&!document.querySelector('.language-switch')){
  const languageLink=document.createElement('a');
  languageLink.className='language-switch'; languageLink.href='/en/'+(currentPath==='/'?'':currentPath.replace(/^\\//,''));
- languageLink.textContent='English'; languageLink.style.cssText='display:inline-block;border:1px solid #b18c52;border-radius:4px;padding:5px 9px;color:#b18c52;font-size:11px;white-space:nowrap;'; languageLink.setAttribute('lang','en'); languageLink.setAttribute('aria-label','View this page in English');
+ languageLink.textContent='English'; languageLink.style.cssText='display:inline-flex;align-items:center;border:1px solid #b18c52;border-radius:4px;padding:5px 9px;color:#b18c52;font-size:11px;white-space:nowrap;'; languageLink.setAttribute('lang','en'); languageLink.setAttribute('aria-label','View this page in English');
  const target=document.querySelector('.nav');
  if(target)target.append(languageLink);
 }
