@@ -110,7 +110,7 @@ async function readSource(source) {
 
 export async function onRequestGet({ request }) {
   const cache = caches.default;
-  const cacheKey = new Request(new URL(request.url).origin + "/api/news");
+  const cacheKey = new Request(new URL(request.url).origin + "/api/news?v=2");
   const cached = await cache.match(cacheKey);
   if (cached) return cached;
 
