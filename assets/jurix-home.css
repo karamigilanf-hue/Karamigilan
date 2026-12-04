@@ -226,3 +226,10 @@ html,body{max-width:100%;overflow-x:clip}
   .jx-hero .jx-photo-frame{width:min(82%,340px)!important}
   .jx-hero .jx-photo-frame img{width:100%!important;height:auto!important}
 }
+
+
+/* Persian homepage: language switch remains a plain text link without a frame. */
+.jx-header .jx-language-switch,.jx-header .language-switch{
+  border:0!important;border-radius:0!important;background:transparent!important;
+  padding:0!important;box-shadow:none!important;
+}
