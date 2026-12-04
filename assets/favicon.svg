@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#101a2a"/><rect x="5" y="5" width="54" height="54" fill="none" stroke="#d4b477"/><text x="32" y="41" text-anchor="middle" font-family="Georgia,serif" font-size="25" fill="#f0d9a7">FK</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#142b45"/>
+  <rect x="3.5" y="3.5" width="57" height="57" rx="11" fill="none" stroke="#d8bd83" stroke-width="1.5"/>
+  <g fill="none" stroke="#f1dfb7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 12v35M23 49h18M26 54h12"/>
+    <path d="M15 21h34M32 16l-17 5M32 16l17 5"/>
+    <path d="M15 21l-7 15h14l-7-15ZM49 21l-7 15h14l-7-15Z"/>
+    <path d="M8 36c1.2 4 12.8 4 14 0M42 36c1.2 4 12.8 4 14 0"/>
+  </g>
+  <circle cx="32" cy="12" r="3" fill="#d8bd83"/>
+</svg>
