@@ -54,3 +54,14 @@ body{background:#f3f6f8!important;color:#183b60}
 .page-hero.hero-articles{--interior-hero-image:url("https://images.unsplash.com/photo-1774898988393-5c752e4d55e9?auto=format&fit=crop&fm=jpg&q=80&w=1800")}
 .page-hero.hero-article{--interior-hero-image:url("https://images.unsplash.com/photo-1660784670019-33a36fd82515?auto=format&fit=crop&fm=jpg&q=80&w=1800")}
 @media(max-width:760px){.page-hero{min-height:210px;padding:38px 0!important;background-position:center!important}.page-hero .wrap{width:calc(100% - 34px)}.page-hero h1{font-size:27px!important;line-height:1.55}.page-hero p{font-size:12px;line-height:2}}
+
+/* Shared footer: match the homepage identity across all interior pages. */
+.jx-footer{background:#254a69;color:#dce9f3;padding:28px 0}
+.jx-footer>.jx-wrap{width:min(1190px,calc(100% - 48px));margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.jx-footer p{margin:0;font-size:10px;line-height:2;color:#dce9f3}
+.jx-footer .jx-brand{display:inline-flex;align-items:center;gap:9px;color:#fff;text-decoration:none}
+.jx-footer .jx-brand b{display:block;color:#fff;font-size:13px}
+.jx-footer .jx-brand small{display:block;color:#e0ebf4;font-size:10px}
+.jx-footer .jx-mark{width:42px;height:42px;min-width:42px;flex:0 0 42px;display:grid;place-items:center;color:#fff;font-size:0;line-height:0}
+.jx-footer .jx-mark:before{content:"";display:block;width:29px;height:29px;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 3v25M10 28h12M5 8h22M8 8 3 19m5-11 5 11M24 8l-5 11m5-11 5 11M2 19h12a6 6 0 0 1-12 0zm16 0h12a6 6 0 0 1-12 0z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 3v25M10 28h12M5 8h22M8 8 3 19m5-11 5 11M24 8l-5 11m5-11 5 11M2 19h12a6 6 0 0 1-12 0zm16 0h12a6 6 0 0 1-12 0z'/%3E%3C/svg%3E") center/contain no-repeat}
+@media(max-width:760px){.jx-footer>.jx-wrap{width:calc(100% - 34px);align-items:flex-start;flex-direction:column;gap:12px}.jx-footer .jx-mark{width:36px;height:36px;min-width:36px;flex-basis:36px}.jx-footer .jx-mark:before{width:25px;height:25px}}
