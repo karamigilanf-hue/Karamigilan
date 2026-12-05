@@ -75,3 +75,18 @@ test('legal news page renders the latest ten relevant items through the mail wor
   assert.match(worker, /trustedHosts/);
   assert.match(worker, /GET, POST, OPTIONS/);
 });
+
+test('English legal news uses a translated feed and never renders Persian text', async () => {
+  const [page, worker] = await Promise.all([
+    readFile(join(root,'en/news.html'),'utf8'),
+    readFile(join(root,'email-worker/src/index.js'),'utf8')
+  ]);
+  assert.match(page, /Array\.isArray\(data\.newsEn\)/);
+  assert.match(page, /English translations are temporarily unavailable/);
+  assert.match(page, /Read original/);
+  assert.match(page, /direction:ltr/);
+  assert.match(worker, /async function translatePersianToEnglish/);
+  assert.match(worker, /async function buildEnglishNews/);
+  assert.match(worker, /newsEn/);
+  assert.match(worker, /JSON\.stringify\(\{ ok: true, news, newsEn \}\)/);
+});
