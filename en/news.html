@@ -3,7 +3,7 @@
   <div class="en-news-heading"><div><h2 id="news-title">Latest legal and judicial news</h2><p>Ten recent reports, with source attribution and direct links to the original publications.</p></div><p id="news-updated" class="en-news-updated">Loading latest reports…</p></div>
   <div id="news-status" class="en-news-status" role="status" aria-live="polite">Connecting to the news source…</div>
   <div id="news-feed" class="en-news-feed" aria-label="Ten latest legal and judicial news reports"></div>
-  <p class="en-news-note">News headlines and summaries are shown in their original Persian language. For legal reliance, always verify the current text of legislation, regulations or judicial decisions through the relevant official source.</p>
+  <p class="en-news-note">Headlines and summaries are translated into English from the original reports. Each card links directly to its original publication. For legal reliance, verify legislation and judicial decisions through the relevant official source.</p>
 </section>
 </main>
 <style>
@@ -11,8 +11,8 @@
 .en-news-feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0 28px}
 .en-news-card{min-width:0;display:flex;flex-direction:column;gap:10px;padding:20px;background:#fff;border:1px solid #dce6ef;border-top:3px solid #5689b7;border-radius:14px;box-shadow:0 8px 24px rgba(36,71,101,.045)}
 .en-news-card .category{align-self:flex-start;padding:4px 10px;border-radius:20px;background:#e8f0f6;color:#477ca9;font-size:10px}
-.en-news-card h3{margin:0;color:#244c70;font-size:16px;line-height:1.9;text-align:right;direction:rtl}
-.en-news-card .summary{margin:0;color:#61778d;font-size:13px;line-height:2.1;text-align:right;direction:rtl}
+.en-news-card h3{margin:0;color:#244c70;font-size:16px;line-height:1.7;text-align:left;direction:ltr}
+.en-news-card .summary{margin:0;color:#61778d;font-size:13px;line-height:1.9;text-align:left;direction:ltr}
 .en-news-card .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:10px;border-top:1px solid #edf1f5;color:#71859a;font-size:11px}
 .en-news-card .source{color:#315f89;font-weight:700}.en-news-card a{color:#477ca9;font-weight:700;text-decoration:none;white-space:nowrap}.en-news-card a:hover{text-decoration:underline}
 .en-news-status{margin:18px 0 28px;padding:16px 18px;border:1px solid #dce6ef;border-radius:12px;background:#e8f0f6;color:#365d7e;font-size:13px;line-height:1.9}.en-news-status.error{background:#fff8f3;border-color:#f0d7c7;color:#8b5237}
@@ -23,34 +23,42 @@
 <script>
 (() => {
   const feed=document.getElementById("news-feed"),status=document.getElementById("news-status"),updated=document.getElementById("news-updated");
-  const legalTitle=/(دادگاه|دادگستری|قوه قضایی|قضایی|دادستان|دیوان عالی|دیوان عدالت|کانون وکلا|وکیل|وکالت|آزمون وکالت|قانون|لایحه|آیین.?نامه|مقررات|رأی|رای|حکم|پرونده|کیفری|مجازات|حبس|قصاص|مهریه|طلاق|شورای حل اختلاف|ثبت اسناد|ثبت رسمی|قرارداد|دعاوی|حقوقی|اعاده دادرسی|اجرای احکام|محکومیت)/;
-  const normalize=v=>String(v||"").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/\s+/g," ").trim();
-  const dateText=v=>{const d=new Date(v);return Number.isFinite(d.getTime())?new Intl.DateTimeFormat("en-GB",{year:"numeric",month:"short",day:"numeric"}).format(d):""};
-  const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value)n.textContent=value;return n};
+  const dateText=value=>{const date=new Date(value);return Number.isFinite(date.getTime())?new Intl.DateTimeFormat("en-GB",{year:"numeric",month:"short",day:"numeric"}).format(date):""};
+  const el=(tag,cls,value)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(value)node.textContent=value;return node};
   function render(items){
     const unique=new Map();
     for(const item of items){
-      const title=normalize(item.title),summary=normalize(item.summary);if(!title||!summary||!legalTitle.test(title))continue;
+      const title=String(item.title||"").trim(),summary=String(item.summary||"").trim();
+      if(!title||!summary||/[\u0600-\u06FF]/.test(title+" "+summary))continue;
       let url;try{url=new URL(item.url);if(url.protocol!=="https:")continue}catch{continue}
-      const key=title.toLocaleLowerCase("fa");if(!unique.has(key))unique.set(key,{...item,title,summary,url:url.href});
+      const key=title.toLocaleLowerCase("en");if(!unique.has(key))unique.set(key,{...item,title,summary,url:url.href});
     }
     const latest=[...unique.values()].sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)).slice(0,10);
     feed.replaceChildren();
     for(const item of latest){
-      const card=el("article","en-news-card");card.append(el("span","category",item.category||"Legal news"));
-      const heading=el("h3","",item.title);heading.lang="fa";card.append(heading);
-      const summary=el("p","summary",item.summary);summary.lang="fa";card.append(summary);
+      const card=el("article","en-news-card");card.append(el("span","category",item.category||"Legal News"));
+      const heading=el("h3","",item.title);heading.lang="en";heading.dir="ltr";card.append(heading);
+      const summary=el("p","summary",item.summary);summary.lang="en";summary.dir="ltr";card.append(summary);
       const foot=el("div","foot"),meta=el("span","");
       meta.append(el("b","source",item.source||"News source"));meta.append(document.createTextNode(" · "+dateText(item.publishedAt)));
       const link=el("a","","Read original ↗");link.href=item.url;link.target="_blank";link.rel="noopener noreferrer";
       foot.append(meta,link);card.append(foot);feed.append(card);
     }
-    if(!latest.length){status.textContent="No recent legal or judicial reports are currently available.";return}
-    status.hidden=true;updated.textContent="10 latest reports · Automatically updated";
+    if(!latest.length){
+      status.textContent="English translations are temporarily unavailable. Please try again shortly.";
+      status.classList.add("error");updated.textContent="Translation temporarily unavailable";return;
+    }
+    status.hidden=true;updated.textContent=latest.length+" latest reports · Automatically updated";
   }
   fetch("https://mail.karamigilan.ir/news",{headers:{Accept:"application/json"}})
-    .then(r=>{if(!r.ok)throw new Error("NEWS_REQUEST_FAILED");return r.json()})
-    .then(data=>{if(!data||data.ok!==true||!Array.isArray(data.news))throw new Error("NEWS_DATA_INVALID");render(data.news)})
-    .catch(()=>{status.textContent="The news feed is temporarily unavailable. Please check again shortly.";status.classList.add("error");updated.textContent="News source unavailable"});
+    .then(response=>{if(!response.ok)throw new Error("NEWS_REQUEST_FAILED");return response.json()})
+    .then(data=>{
+      if(!data||data.ok!==true||!Array.isArray(data.newsEn))throw new Error("ENGLISH_NEWS_DATA_INVALID");
+      render(data.newsEn);
+    })
+    .catch(()=>{
+      status.textContent="The English news feed is temporarily unavailable. Please check again shortly.";
+      status.classList.add("error");updated.textContent="News source unavailable";
+    });
 })();
-</script><footer class="jx-footer"><div class="jx-wrap"><a class="jx-brand" href="/en/"><span class="jx-mark">FK</span><span><b>Faranak Karami Gilan</b><small>Attorney at Law</small></span></a><p>© <span id="year"></span> All rights reserved.</p></div></footer><script src="/assets/site.js?v=mobile-menu-20261205-2" defer></script></body></html>
+</script>t><footer class="jx-footer"><div class="jx-wrap"><a class="jx-brand" href="/en/"><span class="jx-mark">FK</span><span><b>Faranak Karami Gilan</b><small>Attorney at Law</small></span></a><p>© <span id="year"></span> All rights reserved.</p></div></footer><script src="/assets/site.js?v=mobile-menu-20261205-2" defer></script></body></html>
